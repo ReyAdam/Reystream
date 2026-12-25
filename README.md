@@ -2,7 +2,7 @@
 
 **Reystream** adalah aplikasi streaming film & series berbasis HTML/CSS/JS yang tersedia dalam dua versi sekaligus di repositori ini:
 
-- **Versi Web (GitHub Pages):** [https://reyadam.github.io/Reystream/](https://reyadam.github.io/Reystream/)
+- **Versi Web:** [[https://reyadam.github.io/Reystream/](https://reystream-topaz.vercel.app)]([https://reyadam.github.io/Reystream/](https://reystream-topaz.vercel.app))
 - **Aplikasi Desktop Windows (`.exe`):** dibangun dengan [Electron](https://www.electronjs.org/) lengkap dengan pemblokir popup bawaan.
 
 ## Download Versi Windows
