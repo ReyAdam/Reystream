@@ -1,0 +1,324 @@
+/* ceklis episode selesai */
+.ep.watched {
+  background: #0f1a13;
+  box-shadow: inset 0 0 0 1px #2e9e5b
+}
+
+.ep.watched[aria-current="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent)
+}
+
+.ep>b i {
+  display: block;
+  margin: 4px auto 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #22a55a;
+  color: #fff;
+  font: 700 13px/20px sans-serif;
+  font-style: normal
+}
+
+/* geser liquid glass */
+nav,
+nav button {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none
+}
+
+nav.press #pill {
+  background: rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .7), inset 0 -1px 2px rgba(255, 255, 255, .35), 0 6px 18px rgba(0, 0, 0, .35)
+}
+
+nav.press button[data-tab] {
+  color: var(--dim)
+}
+
+nav.press button[data-tab].hot {
+  color: #fff
+}
+
+/* cahaya mengikuti jari */
+nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s;
+  background: radial-gradient(90px circle at var(--gx, 50%) 50%, rgba(255, 255, 255, .22), transparent 70%)
+}
+
+nav.press::after {
+  opacity: 1;
+  transition-duration: .1s
+}
+
+/* tab bar mengecil saat scroll ke bawah, seperti di iOS */
+@media (max-width:760px) {
+  nav {
+    transform-origin: bottom center;
+    transition: scale .5s var(--pop), translate .5s var(--pop)
+  }
+
+  nav.mini {
+    scale: .84;
+    translate: 0 6px
+  }
+}
+
+@media (prefers-contrast:more) {
+  .glass {
+    background: #16161b;
+    border-color: #fff
+  }
+}
+
+/* kontrol kaca: tombol, panah geser, pencarian */
+.btn,
+.seg,
+select {
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(255, 255, 255, .08), 0 6px 18px rgba(0, 0, 0, .28)
+}
+
+.btn,
+.seg {
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
+  backdrop-filter: blur(16px) saturate(190%)
+}
+
+.btn {
+  position: relative;
+  border-radius: 12px;
+  white-space: nowrap;
+  transition: scale .45s var(--pop), background .2s
+}
+
+.seg {
+  border-radius: 14px
+}
+
+.seg button {
+  border-radius: 11px
+}
+
+.btn:active {
+  scale: 1.03
+}
+
+.btn.red {
+  background: linear-gradient(180deg, rgba(255, 60, 70, .92), rgba(215, 8, 18, .88))
+}
+
+.btn::after,
+.icon.glass::after,
+.search::after,
+.seg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s;
+  background: radial-gradient(70px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .34), transparent 70%)
+}
+
+.seg {
+  position: relative
+}
+
+.lit::after {
+  opacity: 1 !important;
+  transition-duration: .08s !important
+}
+
+.icon.glass {
+  transition: scale .45s var(--pop), background .2s, opacity .3s
+}
+
+.icon.glass:hover {
+  background: rgba(255, 255, 255, .2)
+}
+
+.icon.glass:active {
+  scale: 1.14
+}
+
+.arrow {
+  width: 48px;
+  height: 48px;
+  translate: 0 -50%;
+  font-size: 26px;
+  line-height: 1;
+  padding-bottom: 4px
+}
+
+.row .arrow:disabled {
+  opacity: 0;
+  pointer-events: none
+}
+
+.search {
+  transition: scale .45s var(--pop), border-color .25s, background .25s
+}
+
+.search:active {
+  scale: 1.04
+}
+
+.search:focus-within {
+  background: rgba(60, 60, 70, .6)
+}
+
+.search input {
+  transition: width .5s var(--pop)
+}
+
+@media (min-width:761px) {
+  .search input:focus {
+    width: clamp(160px, 26vw, 340px)
+  }
+}
+
+@media (prefers-reduced-transparency:reduce) {
+
+  .btn:not(.white, .red),
+  .seg {
+    background: #2a2a31;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none
+  }
+}
+
+.searchwrap {
+  min-width: 0
+}
+
+/* panel riwayat solid supaya teks terbaca di atas poster */
+#histMenu {
+  left: auto;
+  right: 0;
+  width: max(100%, min(300px, 82vw));
+  max-height: min(440px, 65vh);
+  overflow-x: hidden;
+  padding: 6px;
+  border-radius: 16px;
+  background: #1c1c22;
+  border: 1px solid #34343c;
+  transform-origin: top right
+}
+
+#histMenu h2 {
+  padding: 8px 12px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dim)
+}
+
+.hist {
+  display: flex;
+  align-items: center;
+  border-radius: 10px
+}
+
+.hist:hover,
+.hist:focus-within {
+  background: #2a2a31
+}
+
+.menu .hist button {
+  border-radius: 10px;
+  background: none;
+  font-weight: 500
+}
+
+.menu .hist button:first-child {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 12px
+}
+
+.hist button:first-child svg {
+  width: 17px;
+  height: 17px;
+  color: var(--dim)
+}
+
+.hist span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis
+}
+
+.menu .hist button+button {
+  width: 44px;
+  flex: none;
+  justify-content: center;
+  color: var(--dim)
+}
+
+.menu button[data-clear] {
+  justify-content: center;
+  margin-top: 4px;
+  border-top: 1px solid #34343c;
+  border-radius: 0 0 10px 10px;
+  background: none;
+  color: var(--dim);
+  font-size: 13px
+}
+
+.menu button[data-clear]:hover {
+  color: var(--text)
+}
+
+/* menu dan dropdown: satu gaya, permukaan solid */
+.menu {
+  background: #1c1c22;
+  border: 1px solid #34343c;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .55);
+  overflow-x: hidden
+}
+
+.menu button {
+  border-radius: 9px;
+  font-size: 14px
+}
+
+.menu button:hover,
+.menu button:focus-visible {
+  background: #2a2a31
+}
+
+.menu button[aria-pressed=true] {
+  background: #34343c;
+  box-shadow: inset 3px 0 0 var(--accent)
+}
+
+.dd>.btn {
+  justify-content: space-between;
+  min-width: 160px
+}
+
+.dd>.menu {
+  top: calc(100% + 6px);
+  min-width: 100%;
+  width: max-content
+}
+
+.dd select {
+  display: none
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px
+}

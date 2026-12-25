@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Reystream</title>
+  <link rel="icon"
+    href="assets/favicon.png">
+  <link rel="stylesheet" href="css/dasar.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/kaca-dan-menu.css">
+  <link rel="stylesheet" href="css/player-dan-banner.css">
+  <link rel="stylesheet" href="css/panel-dan-genre.css">
+  <link rel="stylesheet" href="css/tombol-dan-akun.css">
+  <link rel="stylesheet" href="css/halaman-profil.css">
+  <link rel="stylesheet" href="css/fitur-khas.css">
+</head>
+
+
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="play" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z" />
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path d="M9 6v12M15 6v12" />
+    </symbol>
+    <symbol id="i-play-s" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z" />
+    </symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6" />
+    </symbol>
+    <symbol id="i-left" viewBox="0 0 24 24">
+      <path d="M19 12H5M11 6l-6 6 6 6" />
+    </symbol>
+    <symbol id="i-right" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12l5 5 9-10" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20S4 15 4 9a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.500-1.5-8-5-8-10V6z" />
+    </symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24">
+      <path d="M6 4h12v17l-6-4-6 4z" />
+    </symbol>
+    <symbol id="i-collect" viewBox="0 0 24 24">
+      <path d="M5 7h11v14l-5.500-3.500L5 21zM9 3h11v13" />
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <path
+        d="M9 11a3.500 3.500 0 100-7 3.500 3.500 0 000 7zM3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M16 5a3.500 3.500 0 010 6M18 14.500c2 1 3 3 3 5.500" />
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <path d="M14 4l7 6-7 6v-4c-5 0-8 2-10 5 0-6 4-9 10-9zM9 4H4v16h14v-3" />
+    </symbol>
+    <symbol id="b-whatsapp" viewBox="0 0 24 24">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+    </symbol>
+    <symbol id="b-telegram" viewBox="0 0 24 24">
+      <path
+        d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+    </symbol>
+    <symbol id="b-facebook" viewBox="0 0 24 24">
+      <path
+        d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" />
+    </symbol>
+    <symbol id="b-x" viewBox="0 0 24 24">
+      <path
+        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+    </symbol>
+    <symbol id="b-instagram" viewBox="0 0 24 24">
+      <path
+        d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" />
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6" />
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M4 20V11M12 20V4M20 20v-6" />
+    </symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24">
+      <path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4" />
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <path d="M4 6h16v12H4zM4 7l8 6 8-6" />
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" />
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" />
+    </symbol>
+    <symbol id="i-more" viewBox="0 0 24 24">
+      <path d="M5 12h.01M12 12h.01M19 12h.01" />
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.500v.01" />
+    </symbol>
+  </svg>
+
+  <header id="top">
+    <button class="brand" data-tab="home"><img id="mark"
+        src="assets/logo-mark.png"
+        alt="" width="199" height="192"><img id="word"
+        src="assets/logo-teks.png"
+        alt="Reystream" width="531" height="96"></button>
+    <nav class="glass" aria-label="Utama">
+      <span id="pill" aria-hidden="true"></span>
+      <button data-tab="home"><svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" />
+        </svg>Beranda</button>
+      <button data-tab="movie"><svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 5h18v14H3zM8 5v14M16 5v14" />
+        </svg>Film</button>
+      <button data-tab="tv"><svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 7h18v13H3zM8 3l4 4 4-4" />
+        </svg>Series</button>
+      <button data-tab="list"><svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M6 4h12v17l-6-4-6 4z" />
+        </svg>Watchlist<span id="count" hidden></span></button>
+    </nav>
+    <div class="tools">
+      <div class="menuwrap searchwrap">
+        <label class="search glass"><svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4-4" />
+          </svg><span class="sr">Cari film atau series</span><input id="q" type="search" placeholder="Cari judul"
+            autocomplete="off"></label>
+        <button type="button" id="qCancel">Batal</button>
+        <div id="histMenu" class="menu" hidden></div>
+      </div>
+      <div class="menuwrap">
+        <button id="userBtn" class="icon" aria-expanded="false" aria-controls="userMenu"
+          aria-label="Menu akun"></button>
+        <div id="userMenu" class="menu" hidden><button id="openSettings">Pengaturan</button><button id="logout"><svg
+              aria-hidden="true">
+              <use href="#i-logout" />
+            </svg>Keluar</button></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="view" aria-live="polite"></main>
+
+  <dialog id="auth" aria-labelledby="authTitle">
+    <button type="button" id="authClose" class="icon" aria-label="Tutup"><svg aria-hidden="true">
+        <use href="#i-x" />
+      </svg></button>
+    <div class="brand"><img alt="" width="199" height="192"><img alt="Reystream" width="531" height="96"></div>
+    <form id="authForm">
+      <h1 id="authTitle">Masuk</h1>
+      <label class="field" id="nameField">Nama<input id="name" autocomplete="name" maxlength="40"></label>
+      <label class="field">Email<input id="email" type="email" autocomplete="email" required></label>
+      <label class="field">Password<input id="pass" type="password" minlength="6" required></label>
+      <p id="authErr" role="alert"></p>
+      <button class="btn red" id="authGo">Masuk</button>
+      <button type="button" class="link" id="authSwitch"></button>
+      <small>Kamu tetap masuk di perangkat ini sampai menekan Keluar.</small>
+    </form>
+  </dialog>
+
+  <dialog id="info" aria-labelledby="iTitle"></dialog>
+
+  <dialog id="player" aria-labelledby="pTitle">
+    <div class="bar">
+      <button id="back" class="btn"><svg aria-hidden="true">
+          <use href="#i-left" />
+        </svg>Kembali</button>
+      <h2 id="pTitle"></h2>
+    </div>
+    <div id="stage" class="stage">
+      <iframe id="frame" title="Pemutar video" allow="autoplay *; fullscreen *; encrypted-media *; picture-in-picture *"
+        allowfullscreen webkitallowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div id="msg" role="status" hidden></div>
+    </div>
+    <div class="bar">
+      <div class="menuwrap">
+        <button id="srvBtn" class="btn red" aria-expanded="false" aria-controls="srvMenu"></button>
+        <div id="srvMenu" class="menu" hidden></div>
+      </div>
+      <button id="next" class="btn">Server berikutnya</button>
+      <button id="shield" class="btn"></button>
+    </div>
+    <section id="party" class="party" aria-labelledby="partyTitle" hidden></section>
+    <div class="bar" id="progress"><span class="meta" style="margin:0">Tandai progres</span>
+      <div class="seg"><button data-pct="25">25%</button><button data-pct="50">50%</button><button
+          data-pct="75">75%</button><button data-pct="100">Selesai</button></div>
+    </div>
+    <section id="tv" hidden>
+      <div class="menuwrap dd"><select id="season" aria-label="Season"></select></div>
+      <div id="eps" class="episodes"></div>
+    </section>
+    <div id="pInfo" class="pinfo"></div>
+  </dialog>
+  <dialog id="trailer" aria-label="Trailer"></dialog>
+  <dialog id="share" aria-labelledby="shareTitle"></dialog>
+
+  <dialog id="settings" aria-labelledby="sTitle">
+    <form method="dialog">
+      <h2 id="sTitle">Pengaturan</h2>
+      <label class="field">TMDB Read Access Token<input id="token" type="password" autocomplete="off"></label>
+      <label class="field">Template URL server sendiri<input id="custom"
+          placeholder="https://contoh.com/embed/{type}/{id}"><span>Placeholder: {type} {id} {s} {e} {sub}
+          {audio}</span></label>
+      <div class="actions" style="margin-top:20px;justify-content:flex-end"><button class="btn"
+          value="cancel">Batal</button><button class="btn red" value="save">Simpan</button></div>
+    </form>
+  </dialog>
+  <dialog id="col" aria-labelledby="colTitle"></dialog>
+  <div id="toast" class="glass" popover="manual" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/inti.js"></script>
+  <script src="js/tampilan.js"></script>
+  <script src="js/daftar-koleksi.js"></script>
+  <script src="js/pemutar.js"></script>
+  <script src="js/info-judul.js"></script>
+  <script src="js/akun.js"></script>
+  <script src="js/event.js"></script>
+  <script src="js/genre.js"></script>
+  <script src="js/halaman-menu.js"></script>
+  <script src="js/tweak-ui.js"></script>
+  <script src="js/sosial.js"></script>
+  <script src="js/animasi.js"></script>
+  <script src="js/fitur-khas.js"></script>
+  <script src="js/progres-tonton.js"></script>
+</body>
+
+</html>
