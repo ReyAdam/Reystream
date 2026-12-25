@@ -27,20 +27,31 @@ jobs:
         run: npm install
 
       - name: Build Windows NSIS Setup & Portable .exe
-        run: npm run dist:win
+        run: npx electron-builder --win nsis portable --x64 --publish never
 
       - name: Upload .exe artifacts
         uses: actions/upload-artifact@v4
         with:
           name: reystream-windows-exe
-          path: |
-            dist/*.exe
-            dist/latest.yml
+          path: dist/*.exe
 
       - name: Attach .exe to GitHub Release (on tag v*)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          name: Reystream Desktop ${{ github.ref_name }} (Windows)
+          generate_release_notes: true
+          body: |
+            ## Download Reystream untuk Windows (x64)
+
+            - **`Reystream-Setup-1.0.0.exe`** — Installer Windows (membuat shortcut Desktop & Start Menu)
+            - **`Reystream-Portable-1.0.0.exe`** — Versi portable (langsung jalankan tanpa install)
+
+            ### Versi Web
+            Akses langsung versi web di: https://reyadam.github.io/Reystream/
+
+            > **Catatan Windows SmartScreen**: karena file `.exe` belum di-sign sertifikat code-signing berbayar, Windows mungkin menampilkan *"Windows protected your PC"*. Klik **More info** → **Run anyway** untuk menjalankan aplikasi.
           files: |
             dist/*.exe
-            dist/latest.yml
