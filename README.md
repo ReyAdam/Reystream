@@ -1,25 +1,35 @@
 # Reystream (Web & Desktop Windows)
 
-**Reystream** adalah aplikasi streaming film & series berbasis HTML/CSS/JS yang tersedia dalam dua versi sekaligus di repositori ini:
+**Reystream** adalah aplikasi streaming film & series berbasis HTML/CSS/JS yang tersedia dalam versi **Web** dan **Desktop Windows (`.exe`)** dengan pemblokir popup bawaan.
 
 - **Versi Web:** [https://reystream.vercel.app](https://reystream.vercel.app)
 - **Aplikasi Desktop Windows (`.exe`):** dibangun dengan [Electron](https://www.electronjs.org/) lengkap dengan pemblokir popup bawaan.
 
-## Download Versi Windows
+## Pilih File Download yang Tepat
 
-Buka halaman [Releases v1.0.0](https://github.com/ReyAdam/Reystream/releases/tag/v1.0.0) dan unduh salah satu file:
+Buka halaman [Releases v1.0.1](https://github.com/ReyAdam/Reystream/releases/tag/v1.0.1) dan pilih sesuai PC Anda:
 
-- [`Reystream-Setup-1.0.0.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.0/Reystream-Setup-1.0.0.exe) — Installer Windows 64-bit (membuat shortcut Desktop & Start Menu)
-- [`Reystream-Portable-1.0.0.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.0/Reystream-Portable-1.0.0.exe) — Versi portable (langsung jalankan tanpa install)
+| File | Untuk PC | Keterangan |
+| --- | --- | --- |
+| [`Reystream-Setup-1.0.1-x64.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.1/Reystream-Setup-1.0.1-x64.exe) | Windows 10/11 64-bit *(Intel/AMD)* | **Direkomendasikan** — installer dengan shortcut Desktop & Start Menu, tanpa wajib hak Admin |
+| [`Reystream-Portable-1.0.1-x64.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.1/Reystream-Portable-1.0.1-x64.exe) | Windows 10/11 64-bit *(Intel/AMD)* | Portable — langsung jalankan tanpa install |
+| [`Reystream-Setup-1.0.1-ia32.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.1/Reystream-Setup-1.0.1-ia32.exe) | Windows 10/11 32-bit *(PC lama)* | Installer 32-bit |
+| [`Reystream-Portable-1.0.1-ia32.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.1/Reystream-Portable-1.0.1-ia32.exe) | Windows 10/11 32-bit *(PC lama)* | Portable 32-bit |
+| [`Reystream-Setup-1.0.1-arm64.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.1/Reystream-Setup-1.0.1-arm64.exe) | Windows 11 ARM64 *(Snapdragon/Surface)* | Installer native ARM64 |
 
-> **Catatan Windows SmartScreen**: karena file `.exe` belum di-sign dengan sertifikat code-signing berbayar, Windows mungkin menampilkan *"Windows protected your PC"*. Klik **More info** → **Run anyway** untuk menjalankan aplikasi.
+> **Pengguna Windows 7 / 8 / Linux / macOS:** gunakan versi web di [reystream.vercel.app](https://reystream.vercel.app) atau [reyadam.github.io/Reystream](https://reyadam.github.io/Reystream/) (Chromium/Electron modern mendukung Windows 10 & 11).
 
-## Fitur Desktop
+> **Catatan Windows SmartScreen:** karena file `.exe` belum di-sign sertifikat code-signing berbayar, Windows mungkin menampilkan *"Windows protected your PC"*. Klik **More info** → **Run anyway** untuk menjalankan aplikasi.
 
-- **Pemblokir Popup & Redirect Iklan Otomatis**: popup iklan dari iframe pihak ketiga diblokir di level Electron (`setWindowOpenHandler` & `will-navigate`), sementara tautan sosial resmi (WhatsApp, Telegram, Facebook, X, Instagram, GitHub) dibuka di browser default.
-- **Server Lokal Internal (`127.0.0.1`)**: menjamin `localStorage`, sesi akun Supabase, dan embed YouTube berjalan lancar (menghindari Error 153 akibat protokol `file://`).
-- **Menyimpan Ukuran & Posisi Jendela** otomatis.
-- **Single-Instance Lock**: mencegah aplikasi terbuka ganda.
+## Fitur Kompatibilitas Desktop
+
+- **Mendukung Semua Arsitektur Windows Modern**: `x64`, `ia32` (32-bit), dan `arm64`.
+- **Tidak Wajib Hak Administrator**: installer menggunakan mode per-user (`asInvoker` / `perMachine: false`) sehingga aman di PC kantor/kampus/terbatas.
+- **Dependensi Lokal (Bebas Blokir CDN)**: `@supabase/supabase-js` sudah dibundel di `app/vendor/supabase.min.js`.
+- **Pemblokir Popup & Redirect Iklan Otomatis**: popup iklan dari iframe pihak ketiga diblokir di level Electron (`setWindowOpenHandler` & `will-navigate`), sementara tautan sosial resmi dibuka di browser default.
+- **Server Lokal Internal Aman**: mencoba port tetap (`45821–45823`) lalu otomatis fallback ke port bebas jika bentrok (`EADDRINUSE`) atau terblokir reservasi Hyper-V/WSL2 (`EACCES`).
+- **User-Agent Chrome Standar & Fix YouTube Error 153**: menghindari pemblokiran player video pihak ketiga.
+- **Pemulihan Otomatis**: deteksi posisi jendela multi-monitor (tidak hilang di luar layar saat monitor kedua dicabut), pemulihan jika renderer crash, dan fallback software rendering otomatis jika driver GPU bermasalah (`--disable-gpu`).
 - **Pintasan Keyboard**:
   - `F11` — Fullscreen / keluar fullscreen
   - `F5` / `Ctrl+R` — Muat ulang halaman
@@ -29,38 +39,35 @@ Buka halaman [Releases v1.0.0](https://github.com/ReyAdam/Reystream/releases/tag
 
 ```text
 Reystream/
-├── app/                     # Source code versi Web (otomatis di-deploy ke GitHub Pages)
+├── app/                     # Source code versi Web (+ vendor/supabase.min.js lokal)
 ├── electron/
-│   ├── main.js              # Proses utama Electron + server lokal + blokir popup
+│   ├── main.js              # Proses utama Electron + server lokal + recovery + blokir popup
 │   └── preload.js           # Preload bridge aman
 ├── build/
 │   ├── icon.ico             # Icon Windows multi-ukuran
 │   └── icon.png             # Icon aplikasi
 ├── .github/workflows/
-│   ├── build-windows.yml    # Auto-build .exe Windows di GitHub Actions
+│   ├── build-windows.yml    # Auto-build x64, ia32, arm64 + SHA256SUMS + Release
 │   └── deploy-pages.yml     # Auto-deploy versi Web ke GitHub Pages
 └── package.json
 ```
 
-## Build Lokal (Windows Desktop)
+## Build Lokal
 
 Pastikan sudah menginstall **Node.js 20+**:
 
 ```bash
-npm install
-npm start          # Jalankan dalam mode development
-npm run dist:win   # Build NSIS Setup & Portable .exe ke folder dist/
+npm ci
+npm start            # Jalankan dalam mode development
+npm run dist:win     # Build Setup & Portable x64
+npm run dist:win:all # Build x64, ia32, dan arm64
 ```
 
 ## Rilis Versi Baru
 
-Untuk mem-build dan merilis versi `.exe` baru secara otomatis via GitHub Actions:
+Untuk mem-build dan merilis versi `.exe` baru untuk semua arsitektur secara otomatis via GitHub Actions:
 
 ```bash
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.0.2
+git push origin v1.0.2
 ```
-
-## Konfigurasi
-
-Pengaturan endpoint TMDB, Supabase, URL Web App keluhan, dan daftar server streaming berada di `app/js/config.js`.

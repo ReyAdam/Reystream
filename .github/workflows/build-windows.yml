@@ -11,8 +11,20 @@ permissions:
   contents: write
 
 jobs:
-  build-windows:
+  build:
+    name: Build Windows (${{ matrix.arch }})
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            targets: nsis portable
+          - arch: ia32
+            targets: nsis portable
+          - arch: arm64
+            targets: nsis
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,19 +36,34 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Build Windows NSIS Setup & Portable .exe
-        run: npx electron-builder --win nsis portable --x64 --publish never
+      - name: Build Windows ${{ matrix.arch }} .exe
+        run: npx electron-builder --win ${{ matrix.targets }} --${{ matrix.arch }} --publish never
 
-      - name: Upload .exe artifacts
+      - name: Upload .exe artifacts (${{ matrix.arch }})
         uses: actions/upload-artifact@v4
         with:
-          name: reystream-windows-exe
+          name: reystream-windows-${{ matrix.arch }}
           path: dist/*.exe
 
-      - name: Attach .exe to GitHub Release (on tag v*)
-        if: startsWith(github.ref, 'refs/tags/v')
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all built .exe artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        working-directory: release-files
+        run: sha256sum *.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - name: Create GitHub Release with all .exe files
         uses: softprops/action-gh-release@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -44,14 +71,28 @@ jobs:
           name: Reystream Desktop ${{ github.ref_name }} (Windows)
           generate_release_notes: true
           body: |
-            ## Download Reystream untuk Windows (x64)
+            ## Download Reystream untuk Windows
 
-            - **`Reystream-Setup-1.0.0.exe`** — Installer Windows (membuat shortcut Desktop & Start Menu)
-            - **`Reystream-Portable-1.0.0.exe`** — Versi portable (langsung jalankan tanpa install)
+            Pilih file sesuai PC Anda:
 
-            ### Versi Web
-            Akses langsung versi web di: https://reyadam.github.io/Reystream/
+            | File | Untuk PC | Keterangan |
+            | --- | --- | --- |
+            | **`Reystream-Setup-1.0.1-x64.exe`** | Windows 10/11 64-bit *(Intel/AMD)* | **Direkomendasikan** — installer lengkap (tanpa wajib Admin) |
+            | **`Reystream-Portable-1.0.1-x64.exe`** | Windows 10/11 64-bit *(Intel/AMD)* | Langsung jalan tanpa install |
+            | **`Reystream-Setup-1.0.1-ia32.exe`** | Windows 10/11 32-bit *(PC lama)* | Installer 32-bit |
+            | **`Reystream-Portable-1.0.1-ia32.exe`** | Windows 10/11 32-bit *(PC lama)* | Portable 32-bit |
+            | **`Reystream-Setup-1.0.1-arm64.exe`** | Windows 11 ARM64 *(Snapdragon/Surface)* | Installer native ARM64 |
 
-            > **Catatan Windows SmartScreen**: karena file `.exe` belum di-sign sertifikat code-signing berbayar, Windows mungkin menampilkan *"Windows protected your PC"*. Klik **More info** → **Run anyway** untuk menjalankan aplikasi.
+            ### Pengguna Windows 7/8, Linux, atau macOS
+            Akses langsung versi Web tanpa install:
+            - https://reystream.vercel.app
+            - https://reyadam.github.io/Reystream/
+
+            ### Catatan Windows SmartScreen
+            Karena file `.exe` belum di-sign sertifikat code-signing berbayar, Windows mungkin menampilkan *"Windows protected your PC"*. Klik **More info** → **Run anyway** untuk menjalankan aplikasi.
+
+            ### Verifikasi File
+            Lihat `SHA256SUMS.txt` di bawah untuk memastikan file download utuh & asli.
           files: |
-            dist/*.exe
+            release-files/*.exe
+            release-files/SHA256SUMS.txt
