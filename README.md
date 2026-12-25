@@ -1,11 +1,22 @@
-# Reystream Desktop (Windows)
+# Reystream (Web & Desktop Windows)
 
-Aplikasi desktop Windows untuk **Reystream** (dibangun dengan [Electron](https://www.electronjs.org/)), membungkus web app streaming film & series HTML/CSS/JS menjadi aplikasi `.exe` siap pakai dengan pemblokir popup bawaan.
+**Reystream** adalah aplikasi streaming film & series berbasis HTML/CSS/JS yang tersedia dalam dua versi sekaligus di repositori ini:
+
+- **Versi Web (GitHub Pages):** [https://reyadam.github.io/Reystream/](https://reyadam.github.io/Reystream/)
+- **Aplikasi Desktop Windows (`.exe`):** dibangun dengan [Electron](https://www.electronjs.org/) lengkap dengan pemblokir popup bawaan.
+
+## Download Versi Windows
+
+Buka halaman [Releases v1.0.0](https://github.com/ReyAdam/Reystream/releases/tag/v1.0.0) dan unduh salah satu file:
+
+- [`Reystream-Setup-1.0.0.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.0/Reystream-Setup-1.0.0.exe) — Installer Windows 64-bit (membuat shortcut Desktop & Start Menu)
+- [`Reystream-Portable-1.0.0.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.0/Reystream-Portable-1.0.0.exe) — Versi portable (langsung jalankan tanpa install)
+
+> **Catatan Windows SmartScreen**: karena file `.exe` belum di-sign dengan sertifikat code-signing berbayar, Windows mungkin menampilkan *"Windows protected your PC"*. Klik **More info** → **Run anyway** untuk menjalankan aplikasi.
 
 ## Fitur Desktop
 
-- **Installer & Portable `.exe`** untuk Windows 64-bit (`x64`)
-- **Pemblokir Popup & Redirect Iklan Otomatis**: popup iklan dari iframe pihak ketiga diblokir di level Electron (`setWindowOpenHandler` & `will-navigate`), sementara tautan sosial resmi (WhatsApp, Telegram, Facebook, X, Instagram) dibuka di browser default.
+- **Pemblokir Popup & Redirect Iklan Otomatis**: popup iklan dari iframe pihak ketiga diblokir di level Electron (`setWindowOpenHandler` & `will-navigate`), sementara tautan sosial resmi (WhatsApp, Telegram, Facebook, X, Instagram, GitHub) dibuka di browser default.
 - **Server Lokal Internal (`127.0.0.1`)**: menjamin `localStorage`, sesi akun Supabase, dan embed YouTube berjalan lancar (menghindari Error 153 akibat protokol `file://`).
 - **Menyimpan Ukuran & Posisi Jendela** otomatis.
 - **Single-Instance Lock**: mencegah aplikasi terbuka ganda.
@@ -14,32 +25,24 @@ Aplikasi desktop Windows untuk **Reystream** (dibangun dengan [Electron](https:/
   - `F5` / `Ctrl+R` — Muat ulang halaman
   - `Ctrl+Shift+I` — DevTools
 
-## Download
-
-Buka tab **Releases** di repositori GitHub ini, lalu unduh salah satu file:
-
-- `Reystream-Setup-1.0.0.exe` — Installer Windows (membuat shortcut Desktop & Start Menu)
-- `Reystream-Portable-1.0.0.exe` — Versi portable (langsung jalankan tanpa install)
-
-> **Catatan Windows SmartScreen**: karena file `.exe` belum di-sign dengan sertifikat code-signing berbayar, Windows mungkin menampilkan *"Windows protected your PC"*. Klik **More info** → **Run anyway** untuk menjalankan aplikasi.
-
 ## Struktur Proyek
 
 ```text
-reystream/
-├── app/                   # Source code web app Reystream (HTML, CSS, JS, assets)
+Reystream/
+├── app/                     # Source code versi Web (otomatis di-deploy ke GitHub Pages)
 ├── electron/
-│   ├── main.js            # Proses utama Electron + server lokal + blokir popup
-│   └── preload.js         # Preload bridge aman
+│   ├── main.js              # Proses utama Electron + server lokal + blokir popup
+│   └── preload.js           # Preload bridge aman
 ├── build/
-│   ├── icon.ico           # Icon Windows multi-ukuran
-│   └── icon.png           # Icon aplikasi
+│   ├── icon.ico             # Icon Windows multi-ukuran
+│   └── icon.png             # Icon aplikasi
 ├── .github/workflows/
-│   └── build-windows.yml  # Auto-build .exe di GitHub Actions
+│   ├── build-windows.yml    # Auto-build .exe Windows di GitHub Actions
+│   └── deploy-pages.yml     # Auto-deploy versi Web ke GitHub Pages
 └── package.json
 ```
 
-## Build Sendiri (Lokal)
+## Build Lokal (Windows Desktop)
 
 Pastikan sudah menginstall **Node.js 20+**:
 
@@ -49,16 +52,14 @@ npm start          # Jalankan dalam mode development
 npm run dist:win   # Build NSIS Setup & Portable .exe ke folder dist/
 ```
 
-## Build Otomatis via GitHub Actions
+## Rilis Versi Baru
 
-1. Upload seluruh folder ini ke repositori GitHub (folder `node_modules/` dan `dist/` otomatis diabaikan oleh `.gitignore`).
-2. Setiap push ke branch `main`, GitHub Actions akan otomatis mem-build file `.exe` di tab **Actions** → **Artifacts**.
-3. Untuk membuat **Release** dengan tombol download publik:
-   ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
-   ```
-   GitHub Actions akan otomatis membuat halaman Release dan melampirkan kedua file `.exe`.
+Untuk mem-build dan merilis versi `.exe` baru secara otomatis via GitHub Actions:
+
+```bash
+git tag v1.0.1
+git push origin v1.0.1
+```
 
 ## Konfigurasi
 
