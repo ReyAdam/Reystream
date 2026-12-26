@@ -201,7 +201,7 @@ html.themed :is(#top nav, #top .search, #top .genre .btn, #top #userMenu, #top #
   border-radius: var(--rad)
 }
 
-html.themed :is(dialog#info, dialog#player, dialog#settings, dialog#share, dialog#col, dialog#auth) {
+html.themed :is(dialog#info, dialog#player, dialog#settings, dialog#share, dialog#updateDialog, dialog#col, dialog#auth) {
   background: var(--solid);
   border-color: var(--line)
 }

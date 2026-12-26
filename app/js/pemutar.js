@@ -28,7 +28,8 @@ async function play() {
       const yt = data.results.find(v => v.site === 'YouTube');
       if (!yt) return message('Trailer YouTube belum tersedia untuk judul ini.');
       $('msg').hidden = true;
-      $('frame').src = `https://www.youtube.com/embed/${encodeURIComponent(yt.key)}?autoplay=1`;
+      const originParam = /^https?:/.test(location.origin) ? `&origin=${encodeURIComponent(location.origin)}` : '';
+      $('frame').src = `https://www.youtube.com/embed/${encodeURIComponent(yt.key)}?autoplay=1&rel=0${originParam}`;
     } catch { if (run === state.run) message('Trailer gagal dimuat. Cek koneksi lalu pilih lagi.'); }
     return;
   }

@@ -498,6 +498,7 @@
 }
 
 #trailer {
+  position: relative;
   margin: auto;
   width: min(960px, 100% - 24px);
   max-width: none;
@@ -514,8 +515,13 @@
 }
 
 #trailer .close {
-  display: flex;
-  margin-left: auto
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  margin: 0
 }
 
 /* liquid glass untuk semua tombol: satu material, warna hanya untuk aksi utama */
@@ -913,4 +919,201 @@ dialog:focus-visible {
   font-weight: 600;
   letter-spacing: 0;
   color: #d4d4dc
+}
+
+/* popup update aplikasi */
+#updateDialog {
+  margin: auto;
+  width: min(440px, 100% - 28px);
+  max-height: calc(100% - 28px);
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 24px;
+  background: radial-gradient(120% 70% at 50% 0, rgba(255, 255, 255, .14), transparent 70%), rgba(24, 24, 32, .86);
+  border: 1px solid rgba(255, 255, 255, .22);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 24px 60px #000c
+}
+
+.upd-head {
+  display: flex;
+  align-items: center;
+  gap: 12px
+}
+
+.upd-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: linear-gradient(180deg, rgba(255, 70, 80, .95), rgba(200, 6, 16, .88));
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 8px 20px rgba(229, 9, 20, .32)
+}
+
+.upd-badge svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round
+}
+
+.upd-titles {
+  flex: 1;
+  min-width: 0
+}
+
+#updateDialog h2 {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.15
+}
+
+.upd-ver {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--dim)
+}
+
+.upd-old {
+  color: var(--dim);
+  font-weight: 600
+}
+
+.upd-new {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(229, 9, 20, .2);
+  border: 1px solid rgba(255, 86, 96, .45);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px
+}
+
+.upd-notes {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .1);
+  max-height: 200px;
+  overflow-y: auto
+}
+
+.upd-notes h3 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--dim);
+  margin: 0 0 8px
+}
+
+.upd-notes ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #f0f0f5
+}
+
+.upd-meta {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--dim)
+}
+
+.upd-prog {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, .28);
+  border: 1px solid rgba(255, 255, 255, .12)
+}
+
+.upd-prog-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin-bottom: 8px
+}
+
+.upd-prog-top strong {
+  font-variant-numeric: tabular-nums;
+  color: #fff
+}
+
+.upd-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+  overflow: hidden
+}
+
+.upd-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e50914, #ff545d);
+  transition: width .18s ease
+}
+
+.upd-prog small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums
+}
+
+.upd-err {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(229, 9, 20, .14);
+  border: 1px solid rgba(255, 90, 96, .35);
+  color: #ffadb2;
+  font-size: 13px;
+  line-height: 1.4
+}
+
+.upd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px
+}
+
+.upd-actions .btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 700
+}
+
+@media (prefers-reduced-transparency:reduce) {
+  #updateDialog {
+    background: #1b1b22;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none
+  }
 }

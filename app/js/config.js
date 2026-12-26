@@ -8,6 +8,7 @@ const TMDB_KEY = '8265bd1679663a7ea12ac168da84d2e8';
 const DEFAULT_TMDB_TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI1OGZhOTZiNTc4ZjEzOGU1ZjU5MjZiYWYyYThkYzNjOSIsIm5iZiI6MTc5NzYyMDk2OS4wMjksInN1YiI6IjZiMjU4NGU5NTQwZTVkNzJiOTA4Njk3NyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.yoxA3p9Qmg2iDVLkUXAidMNUiQEW6vxUmublIguaIpQ';
 const IMG_BASE = 'https://image.tmdb.org/t/p/w500';
 const BACKDROP_BASE = 'https://image.tmdb.org/t/p/original';
+const PUBLIC_WEB_URL = 'https://reystream.vercel.app/';
 const STREAM_SERVERS = [
   { id: 'vidfast', name: 'Vidfast', tag: 'Fast', build: (it, s, e, sub) => it.media_type === 'tv' ? `https://vidfast.pro/tv/${it.id}/${s}/${e}?sub=${sub}` : `https://vidfast.pro/movie/${it.id}?sub=${sub}` },
   { id: 'vidsrc', name: 'VidSrc', tag: '', build: (it, s, e) => it.media_type === 'tv' ? `https://vidsrc.mov/embed/tv/${encodeURIComponent(it.id)}/${s}/${e}` : `https://vidsrc.mov/embed/movie/${encodeURIComponent(it.id)}` },

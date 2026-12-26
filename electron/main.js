@@ -2,6 +2,7 @@ const { app, BrowserWindow, shell, session, ipcMain, Menu, dialog, screen } = re
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { createUpdater } = require('./updater');
 
 const APP_DIR = path.join(__dirname, '..', 'app');
 const ICON_PATH = path.join(__dirname, '..', 'build', 'icon.png');
@@ -47,6 +48,13 @@ let mainWindow = null;
 let staticServer = null;
 let localOrigin = '';
 let gpuCrashCount = 0;
+let updateCheckedOnStartup = false;
+
+const updater = createUpdater({
+  app,
+  getMainWindow: () => mainWindow,
+  shell,
+});
 
 // Dukungan fallback otomatis ke software rendering jika driver GPU PC bermasalah
 try {
@@ -393,6 +401,18 @@ function createWindow() {
     mainWindow.show();
   });
 
+  mainWindow.webContents.on('did-finish-load', () => {
+    if (updateCheckedOnStartup) return;
+    const loadedUrl = mainWindow?.webContents.getURL() || '';
+    if (!localOrigin || !loadedUrl.startsWith(localOrigin)) return;
+    updateCheckedOnStartup = true;
+    setTimeout(() => {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        updater.checkForUpdates({ silent: true }).catch(() => { });
+      }
+    }, 1800);
+  });
+
   mainWindow.on('close', () => {
     saveWindowState(mainWindow);
   });
@@ -432,6 +452,11 @@ ipcMain.handle('window:is-fullscreen', () => {
 
 ipcMain.handle('app:version', () => app.getVersion());
 
+ipcMain.handle('update:check', () => updater.checkForUpdates({ silent: false }));
+ipcMain.handle('update:download-install', () => updater.downloadAndInstallUpdate());
+ipcMain.handle('update:cancel', () => updater.cancelDownload());
+ipcMain.handle('update:open-release', (_event, url) => updater.openReleasePage(url));
+
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
   app.quit();
@@ -466,6 +491,7 @@ if (!gotLock) {
   });
 
   app.on('window-all-closed', () => {
+    updater.cancelDownload();
     if (staticServer) {
       try { staticServer.close(); } catch { }
       staticServer = null;

@@ -84,17 +84,30 @@ async function showTrailer(item) {
     const all = data.results.filter(v => v.site === 'YouTube');
     const v = all.find(v => v.type === 'Trailer' && v.official) || all.find(v => v.type === 'Trailer' || v.type === 'Teaser');
     if (!v) return toast('Trailer belum tersedia untuk judul ini.');
+    const originParam = /^https?:/.test(location.origin) ? `&origin=${encodeURIComponent(location.origin)}` : '';
     $('trailer').innerHTML = `<button type="button" class="icon close" data-tclose aria-label="Tutup trailer">${ic('x')}</button>
-      <iframe title="Trailer ${esc(item.title)}" src="https://www.youtube.com/embed/${encodeURIComponent(v.key)}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      <iframe title="Trailer ${esc(item.title)}" src="https://www.youtube.com/embed/${encodeURIComponent(v.key)}?autoplay=1&rel=0${originParam}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
     if ($('player').open) $('frame').contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}', '*');
     $('trailer').showModal();
   } catch { toast('Trailer gagal dimuat. Cek koneksi.'); }
 }
+$('trailer').addEventListener('click', e => { if (e.target === $('trailer')) $('trailer').close(); });
 $('trailer').addEventListener('close', () => $('trailer').innerHTML = '');
 addEventListener('popstate', () => { if ($('trailer').open) $('trailer').close(); });
 
 /* Bagikan */
-const linkTo = path => `${location.href.split('#')[0]}#${path}`;
+const isLocalHost = host => ['localhost', '127.0.0.1', '::1', '[::1]'].includes(String(host || '').toLowerCase());
+const isLocalUrl = raw => {
+  try {
+    const parsed = new URL(raw);
+    return !/^https?:$/.test(parsed.protocol) || isLocalHost(parsed.hostname);
+  } catch { return true; }
+};
+const shareBaseUrl = () => {
+  if (window.reystreamDesktop?.isDesktop || isLocalUrl(location.href)) return PUBLIC_WEB_URL;
+  return location.href.split('#')[0];
+};
+const linkTo = path => `${shareBaseUrl().replace(/\/?$/, '/')}#${path}`;
 let sharing = null;
 const BRAND = { WhatsApp: '#25d366', Telegram: '#26a5e4', Facebook: '#0866ff', X: '#000', Instagram: 'linear-gradient(45deg,#f58529,#dd2a7b 50%,#8134af 75%,#515bd4)' };
 const appLink = (name, href, attr) => `<a class="app" ${attr} href="${href}" target="_blank" rel="noopener"><i style="--b:${BRAND[name]}"><svg aria-hidden="true"><use href="#b-${name.toLowerCase()}"/></svg></i>${name}</a>`;
@@ -102,7 +115,7 @@ function openShare(heading, text, url, item) {
   const u = encodeURIComponent(url), t = encodeURIComponent(text);
   const apps = [['WhatsApp', `https://wa.me/?text=${t}%20${u}`], ['Telegram', `https://t.me/share/url?url=${u}&text=${t}`],
   ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`], ['X', `https://x.com/intent/post?text=${t}&url=${u}`]];
-  const local = !/^https?:$/.test(location.protocol) || ['localhost', '127.0.0.1'].includes(location.hostname);
+  const local = isLocalUrl(url);
   sharing = { text, url, item, counted: false };
   $('share').innerHTML = `<div class="head"><h2 id="shareTitle">${esc(heading)}</h2><button type="button" class="icon" data-sclose aria-label="Tutup">${ic('x')}</button></div>
     <p class="sub">${esc(text)}</p>

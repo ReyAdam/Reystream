@@ -78,7 +78,8 @@ const PAGES = {
         line('Riwayat tontonan', `${state.history.length} judul tersimpan.`, `<button class="btn danger" data-clearhist${state.history.length ? '' : ' disabled'}>Hapus riwayat</button>`)
         + line('Riwayat pencarian', 'Hanya tersimpan di perangkat ini.', '<button class="btn" data-clearsearch>Hapus pencarian</button>')
         + line('Cadangan data', 'Watchlist, koleksi, dan riwayat dalam satu file JSON.', '<button class="btn" data-export>Unduh data</button>')
-        + line('Token dan server', 'Token TMDB serta server buatan sendiri.', '<button class="btn" data-adv>Atur</button>')));
+        + line('Token dan server', 'Token TMDB serta server buatan sendiri.', '<button class="btn" data-adv>Atur</button>')
+        + (window.reystreamDesktop?.isDesktop ? line('Pembaruan aplikasi', `<span data-app-version>${esc(window.getReystreamVersionLabel?.() || 'Aplikasi Desktop Windows')}</span>`, '<button class="btn" data-checkupdate>Cek Update</button>') : '')));
   },
   contact() {
     page('Kontak dan keluhan', `<form id="fForm">${section('Jenis laporan', `<div class="opts">${[['bug', 'Bug'], ['complaint', 'Keluhan'], ['feedback', 'Masukan']].map(([v, l], i) => `<label><input type="radio" name="category" value="${v}"${i ? '' : ' checked'}>${l}</label>`).join('')}</div>`)}
@@ -133,6 +134,7 @@ document.addEventListener('click', e => {
     const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: 'reystream-data.json' });
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
+  else if ('checkupdate' in d) window.checkReystreamUpdate?.(b);
 });
 const wordCount = text => (text.match(/\S+/g) || []).length;
 $('view').addEventListener('input', e => {

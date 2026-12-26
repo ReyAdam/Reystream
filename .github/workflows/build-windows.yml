@@ -63,6 +63,50 @@ jobs:
         working-directory: release-files
         run: sha256sum *.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
 
+      - name: Checkout repository for release notes
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare release body
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          NOTES="$(git tag -l --format='%(contents)' "$TAG" | sed '/^[[:space:]]*$/d' || true)"
+          if [ -z "$NOTES" ]; then
+            NOTES="- Perbaikan stabilitas, keamanan, dan peningkatan performa aplikasi."
+          fi
+          cat > release-body.md <<EOF
+          ### Apa yang baru
+          <!-- UPDATE_NOTES_START -->
+          ${NOTES}
+          <!-- UPDATE_NOTES_END -->
+
+          ## Download Reystream untuk Windows
+
+          Pilih file sesuai PC Anda:
+
+          | File | Untuk PC | Keterangan |
+          | --- | --- | --- |
+          | **\`Reystream-Setup-${VER}-x64.exe\`** | Windows 10/11 64-bit *(Intel/AMD)* | **Direkomendasikan** — installer lengkap (tanpa wajib Admin) |
+          | **\`Reystream-Portable-${VER}-x64.exe\`** | Windows 10/11 64-bit *(Intel/AMD)* | Langsung jalan tanpa install |
+          | **\`Reystream-Setup-${VER}-ia32.exe\`** | Windows 10/11 32-bit *(PC lama)* | Installer 32-bit |
+          | **\`Reystream-Portable-${VER}-ia32.exe\`** | Windows 10/11 32-bit *(PC lama)* | Portable 32-bit |
+          | **\`Reystream-Setup-${VER}-arm64.exe\`** | Windows 11 ARM64 *(Snapdragon/Surface)* | Installer native ARM64 |
+
+          ### Pengguna Windows 7/8, Linux, atau macOS
+          Akses langsung versi Web tanpa install:
+          - https://reystream.vercel.app
+          - https://reyadam.github.io/Reystream/
+
+          ### Catatan Windows SmartScreen
+          Karena file \`.exe\` belum di-sign sertifikat code-signing berbayar, Windows mungkin menampilkan *"Windows protected your PC"*. Klik **More info** → **Run anyway** untuk menjalankan aplikasi.
+
+          ### Verifikasi File
+          Lihat \`SHA256SUMS.txt\` di bawah untuk memastikan file download utuh & asli.
+          EOF
+
       - name: Create GitHub Release with all .exe files
         uses: softprops/action-gh-release@v2
         env:
@@ -70,29 +114,7 @@ jobs:
         with:
           name: Reystream Desktop ${{ github.ref_name }} (Windows)
           generate_release_notes: true
-          body: |
-            ## Download Reystream untuk Windows
-
-            Pilih file sesuai PC Anda:
-
-            | File | Untuk PC | Keterangan |
-            | --- | --- | --- |
-            | **`Reystream-Setup-1.0.2-x64.exe`** | Windows 10/11 64-bit *(Intel/AMD)* | **Direkomendasikan** — installer lengkap (tanpa wajib Admin) |
-            | **`Reystream-Portable-1.0.2-x64.exe`** | Windows 10/11 64-bit *(Intel/AMD)* | Langsung jalan tanpa install |
-            | **`Reystream-Setup-1.0.2-ia32.exe`** | Windows 10/11 32-bit *(PC lama)* | Installer 32-bit |
-            | **`Reystream-Portable-1.0.2-ia32.exe`** | Windows 10/11 32-bit *(PC lama)* | Portable 32-bit |
-            | **`Reystream-Setup-1.0.2-arm64.exe`** | Windows 11 ARM64 *(Snapdragon/Surface)* | Installer native ARM64 |
-
-            ### Pengguna Windows 7/8, Linux, atau macOS
-            Akses langsung versi Web tanpa install:
-            - https://reystream.vercel.app
-            - https://reyadam.github.io/Reystream/
-
-            ### Catatan Windows SmartScreen
-            Karena file `.exe` belum di-sign sertifikat code-signing berbayar, Windows mungkin menampilkan *"Windows protected your PC"*. Klik **More info** → **Run anyway** untuk menjalankan aplikasi.
-
-            ### Verifikasi File
-            Lihat `SHA256SUMS.txt` di bawah untuk memastikan file download utuh & asli.
+          body_path: release-body.md
           files: |
             release-files/*.exe
             release-files/SHA256SUMS.txt
