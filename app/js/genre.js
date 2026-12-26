@@ -4,23 +4,73 @@ const local = () => { try { return JSON.parse(read('reystream_settings', '{}'));
 const prefs = () => ({ ...local(), ...state.profile?.settings });
 
 // tanggal WIB. shortcut: daftar manual; tanggal Ramadan/Imlek perkiraan, perbarui tiap tahun
+const wibNow = () => new Date(Date.now() + 7 * 3600e3);
+const wibYear = () => wibNow().getUTCFullYear();
+const today = () => wibNow().toISOString().slice(0, 10);
+const natalRange = () => [`${wibYear()}-12-01`, `${wibYear()}-12-31`];
 const EVENTS = [
-  ['natal', 'Natal', '#e50914', '2026-12-01', '2026-12-31'],
+  ['natal', 'Natal', '#e50914', `${wibYear()}-12-01`, `${wibYear()}-12-31`, 'assets/frames/natal.png', '136%'],
   ['imlek', 'Imlek', '#ffb300', '2027-02-01', '2027-02-07'],
   ['ramadan', 'Ramadan', '#19c37d', '2027-02-08', '2027-03-09'],
 ];
-const BASIC = [['none', 'Polos', 'transparent'], ['gold', 'Emas', '#d9a441'], ['blue', 'Biru', '#4c8dff'], ['white', 'Putih', '#fff']];
-const today = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
-const liveEvents = () => EVENTS.filter(e => today() >= e[3] && today() <= e[4]);
+const BASIC = [
+  ['none', 'Polos', 'transparent'],
+  ['gold', 'Emas', '#d9a441'],
+  ['blue', 'Biru', '#4c8dff'],
+  ['white', 'Putih', '#fff'],
+  ['neon-green', 'Neon Hijau', '#10b981', 'assets/frames/neon-green.png', '122%'],
+  ['neon-blue', 'Neon Biru', '#0ea5e9', 'assets/frames/neon-blue.png', '122%'],
+  ['neon-red', 'Neon Merah', '#ff4d4d', 'assets/frames/neon-red.png', '122%'],
+];
+const liveEvents = () => {
+  const t = today();
+  const [ns, ne] = natalRange();
+  return EVENTS.map(e => e[0] === 'natal' ? [e[0], e[1], e[2], ns, ne, e[5], e[6]] : e)
+    .filter(e => t >= e[3] && t <= e[4]);
+};
 const border = () => liveEvents().find(e => e[0] === state.profile?.event) || BASIC.find(b => b[0] === state.profile?.basic) || BASIC[0];
+const isChristmasWIB = () => {
+  const t = wibNow();
+  return t.getUTCMonth() === 11 && t.getUTCDate() >= 1 && t.getUTCDate() <= 31;
+};
+window.reystreamChristmasWIB = isChristmasWIB;
 function paintAvatars() {
-  const [id, , color] = border(), photo = state.profile?.photo;
+  const frame = border(), [id, , color, , , imgUrl, scale] = frame;
+  // EVENTS tuple has image at index 5, BASIC tuple has image at index 3
+  const isEv = EVENTS.some(e => e[0] === id);
+  const fImg = isEv ? imgUrl : frame[3];
+  const fScale = isEv ? (scale || '136%') : (frame[4] || '122%');
+  const photo = state.profile?.photo;
+  const loggedIn = !!state.user;
   document.querySelectorAll('#userBtn, .avatar').forEach(el => {
-    el.style.boxShadow = state.user && id !== 'none' ? `0 0 0 2px #08080a, 0 0 0 5px ${color}` : '';
-    el.classList.toggle('event', !!state.user && EVENTS.some(e => e[0] === id));
-    const ok = state.user && photo?.startsWith('data:image/');
-    el.style.background = ok ? `center/cover url("${photo}")` : '';
+    const isUserBtn = el.id === 'userBtn';
+    if (isUserBtn) el.classList.toggle('has-user', loggedIn);
+    const showFrame = loggedIn && id !== 'none';
+    const hasImgFrame = showFrame && !!fImg;
+    el.classList.toggle('has-frame', hasImgFrame);
+    el.classList.toggle('event', loggedIn && isEv);
+    if (hasImgFrame) el.dataset.frame = id;
+    else delete el.dataset.frame;
+
+    el.style.boxShadow = showFrame && !hasImgFrame ? `0 0 0 2px #08080a, 0 0 0 4.5px ${color}` : '';
+    const ok = loggedIn && photo?.startsWith('data:image/');
+    el.style.background = ok ? `center/cover no-repeat url("${photo}")` : '';
     el.style.color = ok ? 'transparent' : '';
+
+    let overlay = el.querySelector(':scope > .avatar-frame');
+    if (hasImgFrame) {
+      if (!overlay) {
+        overlay = document.createElement('img');
+        overlay.className = 'avatar-frame';
+        overlay.alt = '';
+        overlay.setAttribute('aria-hidden', 'true');
+        el.appendChild(overlay);
+      }
+      if (overlay.getAttribute('src') !== fImg) overlay.setAttribute('src', fImg);
+      overlay.style.setProperty('--fs', fScale);
+    } else if (overlay) {
+      overlay.remove();
+    }
   });
 }
 function applyPrefs() {

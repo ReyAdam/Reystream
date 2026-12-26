@@ -30,15 +30,21 @@ const PAGES = {
     if (state.tab !== 'profile') return;
     const name = user?.user_metadata?.name || '', p = state.profile, initial = esc((name[0] || '?').toUpperCase());
     const photo = p?.photo?.startsWith('data:image/') ? `<img src="${esc(p.photo)}" alt="">` : initial;
-    const ring = (attr, id, label, color, on) => `<button class="ring" data-${attr}="${id}" aria-pressed="${on}"><span style="--c:${color}">${photo}</span>${label}</button>`;
+    const ring = (attr, id, label, color, on, imgUrl, scale) => {
+      const hasImg = !!imgUrl;
+      const cls = `ring${hasImg ? ' has-frame' : ''}`;
+      const style = hasImg ? '--c:transparent' : `--c:${color}`;
+      const overlay = hasImg ? `<img class="avatar-frame" src="${esc(imgUrl)}" alt="" aria-hidden="true" style="--fs:${esc(scale || '122%')}">` : '';
+      return `<button class="${cls}" data-${attr}="${id}" aria-pressed="${on}"><span class="ring-circle" style="${style}"><span class="ring-inner">${photo}</span>${overlay}</span>${label}</button>`;
+    };
     const active = border()[0];
     page('Profil', !p ? '<p class="state">Jalankan upgrade.sql lalu muat ulang.</p>' : `<div class="pgrid"><div class="side"><div class="who"><div class="avatar">${initial}</div><div><strong>${esc(name) || 'Tanpa nama'}</strong>
         <p>${state.history.length} judul ditonton · ${state.list.length} disimpan · ${state.collections?.length || 0} koleksi</p>
         <label class="file">Ganti foto<input type="file" id="pPhoto" accept="image/*"></label></div></div>
       <div class="menu-list">${[['favorites', 'Favorit', 'heart'], ['stats', 'Statistik', 'chart'], ['settings', 'Pengaturan', 'gear'], ['contact', 'Kontak dan keluhan', 'mail']].map(([t, l, i]) => `<button data-tab="${t}"><span>${ic(i)}${l}</span>${ic('chev')}</button>`).join('')}</div></div><div class="main">
       ${section('Nama akun', `<form id="pForm" class="inline"><input name="n" aria-label="Nama akun" maxlength="40" required value="${esc(name)}"><button class="btn red">Simpan</button></form>`)}
-      ${section('Bingkai tetap', `<div class="rings">${BASIC.map(b => ring('basic', b[0], b[1], b[2], active === b[0])).join('')}</div>`)}
-      ${section('Bingkai event', liveEvents().length ? `<div class="rings">${liveEvents().map(e => ring('event', e[0], e[1], e[2], active === e[0])).join('')}</div>` : '<p class="note">Belum ada event aktif.</p>', liveEvents().map(e => `${e[1]} berakhir ${tgl(e[4])} (WIB).`).join(' '))}</div></div>`);
+      ${section('Bingkai tetap', `<div class="rings">${BASIC.map(b => ring('basic', b[0], b[1], b[2], active === b[0], b[3], b[4])).join('')}</div>`)}
+      ${section('Bingkai event', liveEvents().length ? `<div class="rings">${liveEvents().map(e => ring('event', e[0], e[1], e[2], active === e[0], e[5], e[6])).join('')}</div>` : '<p class="note">Belum ada event aktif.</p>', liveEvents().map(e => `${e[1]} berakhir ${tgl(e[4])} (WIB).`).join(' '))}</div></div>`);
     paintAvatars();
   },
   stats() {

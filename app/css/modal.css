@@ -39,10 +39,10 @@ dialog::backdrop {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   width: var(--w);
   margin: 0 auto;
-  padding: 10px 0
+  padding: 12px 0
 }
 
 #player {
@@ -437,7 +437,8 @@ select,
 }
 
 .notifwrap {
-  flex: none
+  flex: none;
+  position: relative
 }
 
 #notifBtn {
@@ -448,91 +449,162 @@ select,
   display: grid;
   place-items: center;
   padding: 0;
-  color: var(--text)
+  color: var(--text);
+  overflow: visible;
+  transition: scale .28s var(--pop), background .2s, border-color .2s
 }
 
 #notifBtn svg {
-  width: 20px;
-  height: 20px
+  width: 19px;
+  height: 19px;
+  transform-origin: 50% 18%;
+  transition: rotate .35s var(--pop)
+}
+
+@media (hover:hover) {
+  #notifBtn:hover svg {
+    rotate: 14deg
+  }
+}
+
+#notifBtn[aria-expanded=true] {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05)), rgba(28, 28, 36, .88);
+  border-color: rgba(255, 255, 255, .36);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent), 0 8px 22px rgba(0, 0, 0, .48)
+}
+
+#notifBtn[aria-expanded=true] svg {
+  color: #fff;
+  stroke: currentColor
 }
 
 #notifBadge {
   position: absolute;
-  top: 4px;
-  right: 3px;
-  min-width: 17px;
-  height: 17px;
+  top: -2px;
+  right: -3px;
+  min-width: 19px;
+  height: 19px;
   padding: 0 5px;
   border-radius: 999px;
-  background: var(--accent);
+  background: linear-gradient(180deg, #ff4b55, #d90814);
   color: #fff;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 800;
-  line-height: 17px;
+  line-height: 19px;
   text-align: center;
-  box-shadow: 0 0 0 2px #0a0a0d;
-  pointer-events: none
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 2px #0a0a0e, 0 4px 10px rgba(229, 9, 20, .55);
+  pointer-events: none;
+  z-index: 2
 }
 
 #notifMenu {
+  position: absolute;
+  top: calc(100% + 12px);
   left: auto;
-  right: 0;
-  width: min(360px, calc(100vw - 24px));
-  max-height: min(72vh, 480px);
+  right: -6px;
+  width: min(392px, calc(100vw - 24px));
+  max-height: min(74vh, 540px);
   padding: 0;
+  border-radius: 22px;
+  background: radial-gradient(120% 55% at 50% 0, rgba(255, 255, 255, .1), transparent 70%), rgba(18, 18, 25, .92);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 24px 64px rgba(0, 0, 0, .68);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transform-origin: top right
+  transform-origin: top right;
+  z-index: 60
 }
 
 #notifMenu[hidden] {
-  display: none
+  display: none !important
 }
 
 #notifMenu .nhead {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, .03);
+  border-bottom: 1px solid rgba(255, 255, 255, .09)
+}
+
+#notifMenu .nhead-left,
+#notifMenu .nhead-right {
+  display: flex;
+  align-items: center;
   gap: 8px;
-  padding: 12px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, .1)
+  min-width: 0
 }
 
 #notifMenu .nhead strong {
-  font-size: 14px;
-  font-weight: 700
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: #fff
 }
 
-#notifMenu .nhead>div {
-  display: flex;
+#notifMenu .ncount {
+  display: inline-flex;
   align-items: center;
-  gap: 6px
+  justify-content: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  color: #ffd3d6;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums
 }
 
-#notifMenu .nact {
+#notifMenu button.nact {
   width: auto;
-  padding: 5px 10px;
+  min-height: 32px;
+  padding: 0 12px;
   border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .12);
   font-size: 12px;
   font-weight: 600;
-  color: var(--dim);
-  min-height: 0
+  color: #e4e4ea;
+  white-space: nowrap;
+  transition: background .2s, color .2s, border-color .2s
 }
 
-#notifMenu .nact:hover {
-  color: var(--text)
+#notifMenu button.nact:hover {
+  background: rgba(255, 255, 255, .16);
+  border-color: rgba(255, 255, 255, .24);
+  color: #fff
 }
 
-#notifMenu .nicon {
-  width: 30px;
-  height: 30px;
-  min-height: 0;
+#notifMenu button.nicon {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  min-height: 34px;
   padding: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  color: var(--dim)
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: #d4d4dc;
+  flex: 0 0 34px
+}
+
+#notifMenu button.nicon:hover {
+  background: rgba(255, 255, 255, .16);
+  color: #fff
 }
 
 #notifMenu .nicon svg {
@@ -541,66 +613,91 @@ select,
 }
 
 #notifMenu .nwarn {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 8px 14px;
-  font-size: 12px;
-  color: var(--dim);
-  background: rgba(255, 255, 255, .05);
-  border-bottom: 1px solid rgba(255, 255, 255, .08)
+  gap: 10px;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  color: #d8d8e0;
+  background: rgba(229, 9, 20, .12);
+  border-bottom: 1px solid rgba(255, 90, 96, .22)
 }
 
 #notifMenu .nwarn button {
   width: auto;
-  min-height: 0;
-  padding: 4px 10px;
+  min-height: 30px;
+  padding: 0 12px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   color: #fff;
-  background: var(--accent)
+  background: var(--accent);
+  white-space: nowrap
 }
 
 #notifMenu .nlist {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  padding: 6px;
-  display: grid;
-  gap: 4px
-}
-
-#notifMenu .nitem {
-  display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: 10px;
-  align-items: center;
-  text-align: left;
+  scrollbar-color: rgba(255, 255, 255, .2) transparent;
   padding: 8px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .04)
+  display: flex;
+  flex-direction: column;
+  gap: 6px
 }
 
-#notifMenu .nitem.read {
+#notifMenu button.nitem {
+  position: relative;
+  flex: none;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  justify-content: initial;
+  text-align: left;
+  padding: 9px 11px 9px 9px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .06);
+  transition: background .2s, border-color .2s, opacity .2s
+}
+
+#notifMenu button.nitem.unread {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 13%, rgba(255, 255, 255, .055)), rgba(255, 255, 255, .045) 55%);
+  border-color: color-mix(in srgb, var(--accent) 26%, rgba(255, 255, 255, .08))
+}
+
+#notifMenu button.nitem.read {
   background: transparent;
-  opacity: .72
+  border-color: transparent;
+  opacity: .68
 }
 
-#notifMenu .nitem:hover {
-  background: rgba(255, 255, 255, .1);
+#notifMenu button.nitem:hover,
+#notifMenu button.nitem:focus-visible {
+  background: rgba(255, 255, 255, .11);
+  border-color: rgba(255, 255, 255, .16);
   opacity: 1
 }
 
 #notifMenu .nthumb {
   position: relative;
+  width: 88px;
   aspect-ratio: 16/9;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .1);
   display: grid;
-  place-items: center
+  place-items: center;
+  flex: none
 }
 
 #notifMenu .nthumb img {
@@ -608,6 +705,17 @@ select,
   height: 100%;
   object-fit: cover;
   display: block
+}
+
+#notifMenu .ndot {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px rgba(10, 10, 14, .85), 0 0 8px var(--accent)
 }
 
 #notifMenu .nph svg {
@@ -618,98 +726,221 @@ select,
 
 #notifMenu .ntext {
   min-width: 0;
-  display: grid;
-  gap: 2px
+  display: flex;
+  flex-direction: column;
+  gap: 4px
 }
 
 #notifMenu .ntitle {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  display: block;
   min-width: 0;
-  font-size: 13px;
-  line-height: 1.25
+  font-size: 13.5px;
+  line-height: 1.25;
+  color: #fff
 }
 
 #notifMenu .ntitle b {
+  display: block;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-weight: 700
+  font-weight: 700;
+  letter-spacing: -.01em
 }
 
-#notifMenu .ndot {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent)
+#notifMenu .nmeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.2;
+  color: var(--dim)
 }
 
-#notifMenu .nbody {
-  font-size: 12px;
-  color: var(--dim);
+#notifMenu .ntag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  color: #f0f0f5;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  white-space: nowrap
+}
+
+#notifMenu .nrest {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis
+  color: #b9b9c3
 }
 
-#notifMenu .ntext small {
+#notifMenu .nsep {
+  font-style: normal;
+  opacity: .55
+}
+
+#notifMenu .nstar {
+  color: #fbbf24;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums
+}
+
+#notifMenu .ntext small.ntime {
+  display: block;
   font-size: 11px;
+  line-height: 1.2;
+  font-weight: 500;
   color: rgba(255, 255, 255, .48);
   margin: 0
 }
 
 #notifMenu .nempty {
-  padding: 28px 18px;
+  padding: 36px 20px;
   text-align: center;
-  color: var(--dim);
-  font-size: 13px;
-  margin: 0
+  color: #d4d4dc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px
+}
+
+#notifMenu .nempty-ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .1);
+  color: var(--dim)
+}
+
+#notifMenu .nempty p {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff
 }
 
 #notifMenu .nempty small {
   display: block;
-  margin-top: 4px;
-  font-size: 11px;
-  color: rgba(255, 255, 255, .45)
+  font-size: 12px;
+  color: rgba(255, 255, 255, .5);
+  max-width: 240px;
+  line-height: 1.4
 }
 
 #notifMenu .nfoot {
-  border-top: 1px solid rgba(255, 255, 255, .08);
-  padding: 6px
+  flex: none;
+  border-top: 1px solid rgba(255, 255, 255, .09);
+  padding: 8px;
+  background: rgba(255, 255, 255, .02)
 }
 
 #notifMenu .nfoot button {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  font-size: 12px;
-  color: var(--dim);
-  padding: 8px;
-  min-height: 0
+  gap: 7px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #c8c8d2;
+  background: transparent;
+  transition: background .2s, color .2s
+}
+
+#notifMenu .nfoot button svg {
+  width: 15px;
+  height: 15px
+}
+
+#notifMenu .nfoot button:hover {
+  background: rgba(229, 9, 20, .14);
+  color: #ffb0b5
 }
 
 @media (max-width:760px) {
   #notifMenu {
     position: fixed;
-    top: calc(64px + env(safe-area-inset-top, 0px));
-    right: 12px;
-    left: 12px;
-    width: auto
+    top: calc(68px + env(safe-area-inset-top, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    left: max(12px, env(safe-area-inset-left, 0px));
+    width: auto;
+    max-height: min(68dvh, 490px);
+    border-radius: 20px
+  }
+
+  #notifMenu button.nitem {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 10px;
+    padding: 8px 10px 8px 8px
+  }
+
+  #notifMenu .nthumb {
+    width: 78px
   }
 }
 
 #userBtn {
+  position: relative;
   font-weight: 800;
-  background: var(--accent);
-  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 70, 80, .95), rgba(205, 8, 18, .9));
+  border-radius: 999px;
   width: auto;
+  height: 44px;
   min-width: 44px;
-  padding: 0 14px
+  padding: 0 16px;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 6px 16px rgba(229, 9, 20, .28)
+}
+
+#userBtn.has-user {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  font-size: 16px
+}
+
+#userBtn.has-frame {
+  margin-left: 4px;
+  margin-right: 4px;
+  box-shadow: none !important
+}
+
+.avatar-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--fs, 122%);
+  height: var(--fs, 122%);
+  max-width: none !important;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none
 }
 
 #userMenu {
   left: auto;
   right: 0;
+  top: calc(100% + 12px);
   transform-origin: top right
 }
 
@@ -736,17 +967,24 @@ select,
 
 #toast {
   position: fixed;
-  inset: auto 16px 96px auto;
+  inset: auto 16px calc(92px + env(safe-area-inset-bottom, 0px)) auto;
   margin: 0;
   padding: 12px 18px;
   border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 14px 36px rgba(0, 0, 0, .55);
   color: var(--text);
-  max-width: calc(100% - 32px)
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: min(380px, calc(100% - 32px))
 }
 
 #toast:popover-open {
   animation: menu .45s var(--pop);
-  background-color: rgba(22, 22, 28, .88)
+  background: rgba(20, 20, 28, .92);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%)
 }
 
 @media (max-width:760px) {

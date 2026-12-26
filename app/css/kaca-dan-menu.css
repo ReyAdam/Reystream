@@ -143,7 +143,7 @@ select {
   transition: scale .45s var(--pop), background .2s, opacity .3s
 }
 
-.icon.glass:hover {
+.icon.glass:hover:not([aria-expanded=true]) {
   background: rgba(255, 255, 255, .2)
 }
 

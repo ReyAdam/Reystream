@@ -505,15 +505,22 @@ html:has(dialog[open]) .hero i::after {
 }
 
 .avatar {
+  position: relative;
   width: 96px;
   height: 96px;
-  margin: 12px 8px 24px;
+  margin: 18px 18px 24px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   font-size: 36px;
   font-weight: 800;
-  background: #26262d
+  background: #26262d;
+  overflow: visible;
+  flex: none
+}
+
+.avatar.has-frame {
+  box-shadow: none !important
 }
 
 .event {

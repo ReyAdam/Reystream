@@ -20,6 +20,7 @@ function account(name) {
   window.refreshSocial?.();
   $('userBtn').textContent = name ? name[0].toUpperCase() : 'Masuk';
   $('userBtn').setAttribute('aria-label', name ? 'Menu akun' : 'Masuk');
+  window.paintAvatars?.();
   $('progress').hidden = !name;
   updateSaveUI();
 }

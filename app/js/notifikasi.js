@@ -82,23 +82,29 @@
   function renderPanel() {
     const unread = unreadCount();
     const enabled = isEnabled();
-    const head = `<div class="nhead"><strong>Notifikasi</strong><div>${unread ? '<button type="button" class="nact" data-nreadall>Tandai dibaca</button>' : ''}<button type="button" class="nicon" data-nsettings aria-label="Pengaturan notifikasi">${ic('gear')}</button></div></div>`;
+    const head = `<div class="nhead">
+      <div class="nhead-left"><strong>Notifikasi</strong>${unread ? `<span class="ncount" aria-label="${unread} belum dibaca">${unread > 99 ? '99+' : unread}</span>` : ''}</div>
+      <div class="nhead-right">${unread ? '<button type="button" class="nact" data-nreadall>Tandai dibaca</button>' : ''}<button type="button" class="nicon" data-nsettings aria-label="Pengaturan notifikasi">${ic('gear')}</button></div>
+    </div>`;
     const offBanner = !enabled
       ? '<div class="nwarn"><span>Notifikasi dimatikan di Pengaturan.</span><button type="button" data-nsettings>Aktifkan</button></div>'
       : '';
     const rows = inbox.length
       ? `<div class="nlist">${inbox.map(n => {
         const img = n.image ? `<img src="${esc(n.image)}" alt="" loading="lazy">` : `<span class="nph">${ic('bell')}</span>`;
-        return `<button type="button" class="nitem${n.read ? ' read' : ''}" data-nid="${esc(n.id)}" data-ntag="${esc(n.tag)}" data-nroute="${esc(n.route || '#home')}">
-          <span class="nthumb">${img}</span>
+        const parts = String(n.body || '').split(' · ').map(s => s.trim()).filter(Boolean);
+        const tagText = parts[0] || 'Info';
+        const restMeta = parts.slice(1).map(p => p.startsWith('★') ? `<span class="nstar">${esc(p)}</span>` : `<span>${esc(p)}</span>`).join('<i class="nsep" aria-hidden="true">·</i>');
+        return `<button type="button" class="nitem${n.read ? ' read' : ' unread'}" data-nid="${esc(n.id)}" data-ntag="${esc(n.tag)}" data-nroute="${esc(n.route || '#home')}">
+          <span class="nthumb">${img}${n.read ? '' : '<i class="ndot" aria-label="Belum dibaca"></i>'}</span>
           <span class="ntext">
-            <span class="ntitle">${n.read ? '' : '<i class="ndot" aria-label="Belum dibaca"></i>'}<b>${esc(n.title)}</b></span>
-            <span class="nbody">${esc(n.body)}</span>
-            <small>${esc(relativeTime(n.ts))}</small>
+            <span class="ntitle"><b>${esc(n.title)}</b></span>
+            <span class="nmeta"><span class="ntag">${esc(tagText)}</span>${restMeta ? `<span class="nrest">${restMeta}</span>` : ''}</span>
+            <small class="ntime">${esc(relativeTime(n.ts))}</small>
           </span>
         </button>`;
-      }).join('')}</div><div class="nfoot"><button type="button" data-nclear>Hapus semua notifikasi</button></div>`
-      : '<p class="nempty">Belum ada notifikasi baru.<br><small>Rilis film, series, dan episode terbaru akan muncul di sini.</small></p>';
+      }).join('')}</div><div class="nfoot"><button type="button" data-nclear>${ic('trash')}<span>Hapus semua notifikasi</span></button></div>`
+      : `<div class="nempty"><span class="nempty-ic">${ic('bell')}</span><p>Belum ada notifikasi baru.</p><small>Rilis film, series, dan episode terbaru akan muncul di sini.</small></div>`;
     panel.innerHTML = head + offBanner + rows;
   }
 

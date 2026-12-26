@@ -235,7 +235,7 @@ nav svg {
 .tools {
   margin-left: auto;
   display: flex;
-  gap: 8px;
+  gap: 12px;
   align-items: center;
   min-width: 0
 }
@@ -358,7 +358,7 @@ nav svg {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px
+  gap: 12px
 }
 
 .btn {
