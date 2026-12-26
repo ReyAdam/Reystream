@@ -1,7 +1,7 @@
 {
   "name": "reystream-desktop",
   "productName": "Reystream",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Aplikasi desktop Windows untuk Reystream — streaming film & series dengan pemblokir popup bawaan.",
   "main": "electron/main.js",
   "author": "Reystream",

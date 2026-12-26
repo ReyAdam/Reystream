@@ -9,7 +9,7 @@ const wibYear = () => wibNow().getUTCFullYear();
 const today = () => wibNow().toISOString().slice(0, 10);
 const natalRange = () => [`${wibYear()}-12-01`, `${wibYear()}-12-31`];
 const EVENTS = [
-  ['natal', 'Natal', '#e50914', `${wibYear()}-12-01`, `${wibYear()}-12-31`, 'assets/frames/natal.png', '136%'],
+  ['natal', 'Natal', '#e50914', `${wibYear()}-12-01`, `${wibYear()}-12-31`, 'assets/frames/natal.png', '140%'],
   ['imlek', 'Imlek', '#ffb300', '2027-02-01', '2027-02-07'],
   ['ramadan', 'Ramadan', '#19c37d', '2027-02-08', '2027-03-09'],
 ];
@@ -39,7 +39,7 @@ function paintAvatars() {
   // EVENTS tuple has image at index 5, BASIC tuple has image at index 3
   const isEv = EVENTS.some(e => e[0] === id);
   const fImg = isEv ? imgUrl : frame[3];
-  const fScale = isEv ? (scale || '136%') : (frame[4] || '122%');
+  const fScale = isEv ? (scale || '140%') : (frame[4] || '122%');
   const photo = state.profile?.photo;
   const loggedIn = !!state.user;
   document.querySelectorAll('#userBtn, .avatar').forEach(el => {

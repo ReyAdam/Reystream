@@ -7,15 +7,15 @@
 
 ## Pilih File Download yang Tepat
 
-Buka halaman [Releases v1.0.3](https://github.com/ReyAdam/Reystream/releases/tag/v1.0.3) dan pilih sesuai PC Anda:
+Buka halaman [Releases v1.0.5](https://github.com/ReyAdam/Reystream/releases/tag/v1.0.5) dan pilih sesuai PC Anda:
 
 | File | Untuk PC | Keterangan |
 | --- | --- | --- |
-| [`Reystream-Setup-1.0.3-x64.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.3/Reystream-Setup-1.0.3-x64.exe) | Windows 10/11 64-bit *(Intel/AMD)* | **Direkomendasikan** — installer dengan shortcut Desktop & Start Menu, tanpa wajib hak Admin |
-| [`Reystream-Portable-1.0.3-x64.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.3/Reystream-Portable-1.0.3-x64.exe) | Windows 10/11 64-bit *(Intel/AMD)* | Portable — langsung jalankan tanpa install |
-| [`Reystream-Setup-1.0.3-ia32.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.3/Reystream-Setup-1.0.3-ia32.exe) | Windows 10/11 32-bit *(PC lama)* | Installer 32-bit |
-| [`Reystream-Portable-1.0.3-ia32.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.3/Reystream-Portable-1.0.3-ia32.exe) | Windows 10/11 32-bit *(PC lama)* | Portable 32-bit |
-| [`Reystream-Setup-1.0.3-arm64.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.3/Reystream-Setup-1.0.3-arm64.exe) | Windows 11 ARM64 *(Snapdragon/Surface)* | Installer native ARM64 |
+| [`Reystream-Setup-1.0.5-x64.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.5/Reystream-Setup-1.0.5-x64.exe) | Windows 10/11 64-bit *(Intel/AMD)* | **Direkomendasikan** — installer dengan shortcut Desktop & Start Menu, tanpa wajib hak Admin |
+| [`Reystream-Portable-1.0.5-x64.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.5/Reystream-Portable-1.0.5-x64.exe) | Windows 10/11 64-bit *(Intel/AMD)* | Portable — langsung jalankan tanpa install |
+| [`Reystream-Setup-1.0.5-ia32.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.5/Reystream-Setup-1.0.5-ia32.exe) | Windows 10/11 32-bit *(PC lama)* | Installer 32-bit |
+| [`Reystream-Portable-1.0.5-ia32.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.5/Reystream-Portable-1.0.5-ia32.exe) | Windows 10/11 32-bit *(PC lama)* | Portable 32-bit |
+| [`Reystream-Setup-1.0.5-arm64.exe`](https://github.com/ReyAdam/Reystream/releases/download/v1.0.5/Reystream-Setup-1.0.5-arm64.exe) | Windows 11 ARM64 *(Snapdragon/Surface)* | Installer native ARM64 |
 
 > **Pengguna Windows 7 / 8 / Linux / macOS:** gunakan versi web di [reystream.vercel.app](https://reystream.vercel.app) atau [reyadam.github.io/Reystream](https://reyadam.github.io/Reystream/) (Chromium/Electron modern mendukung Windows 10 & 11).
 
@@ -70,8 +70,8 @@ npm run dist:win:all # Build x64, ia32, dan arm64
 Untuk mem-build dan merilis versi `.exe` baru untuk semua arsitektur secara otomatis via GitHub Actions (pesan annotated tag akan otomatis tampil di popup **"Apa yang baru"** pada aplikasi lama):
 
 ```bash
-git tag -a v1.0.3 -m "- Perbaikan tombol tutup (X) pada trailer
+git tag -a v1.0.5 -m "- Perbaikan tombol tutup (X) pada trailer
 - Perbaikan link fitur Bagikan di aplikasi desktop
 - Fitur update otomatis dalam aplikasi dengan popup perubahan"
-git push origin v1.0.3
+git push origin v1.0.5
 ```

@@ -490,21 +490,23 @@ function createUpdater({ app, getMainWindow, shell }) {
         message: 'Memverifikasi integritas file…',
       });
 
-      if (info.checksumUrl && isAllowedUpdateUrl(info.checksumUrl)) {
-        let checksumText = '';
-        try {
-          checksumText = await httpsGetText(info.checksumUrl, currentVersion);
-        } catch {
-          checksumText = '';
-        }
-        if (token !== downloadToken) return { ok: false, canceled: true, message: 'Unduhan dibatalkan.' };
-        const expectedHash = parseSha256Sums(checksumText, info.assetName);
-        if (expectedHash) {
-          const actualHash = await hashFileSha256(partPath);
-          if (actualHash !== expectedHash) {
-            throw new Error('Verifikasi keamanan gagal (checksum tidak cocok). Silakan coba unduh ulang.');
-          }
-        }
+      // Wajib lolos verifikasi: tanpa checksum yang sah, installer tidak pernah dijalankan.
+      if (!info.checksumUrl || !isAllowedUpdateUrl(info.checksumUrl)) {
+        throw new Error('Verifikasi keamanan gagal (SHA256SUMS.txt tidak tersedia). Unduh manual dari halaman rilis.');
+      }
+      let checksumText = '';
+      try {
+        checksumText = await httpsGetText(info.checksumUrl, currentVersion);
+      } catch {
+        checksumText = '';
+      }
+      if (token !== downloadToken) return { ok: false, canceled: true, message: 'Unduhan dibatalkan.' };
+      const expectedHash = parseSha256Sums(checksumText, info.assetName);
+      if (!expectedHash) {
+        throw new Error('Verifikasi keamanan gagal (checksum file tidak ditemukan). Silakan coba lagi.');
+      }
+      if ((await hashFileSha256(partPath)) !== expectedHash) {
+        throw new Error('Verifikasi keamanan gagal (checksum tidak cocok). Silakan coba unduh ulang.');
       }
 
       if (token !== downloadToken) return { ok: false, canceled: true, message: 'Unduhan dibatalkan.' };
