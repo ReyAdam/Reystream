@@ -238,7 +238,8 @@ function configureSession() {
     ses.setUserAgent(cleanUa);
   }
 
-  // Pastikan embed YouTube menerima Referer valid (menghindari Error 153 di localhost/desktop)
+  // Biarkan Chromium mengirim Referer asli (http://127.0.0.1:<port>/) agar YouTube mengizinkan embed.
+  // JANGAN override ke https://www.youtube.com/ karena YouTube menolak self-referer (ERROR / tidak bisa diputar).
   ses.webRequest.onBeforeSendHeaders(
     {
       urls: [
@@ -248,8 +249,9 @@ function configureSession() {
     },
     (details, callback) => {
       const headers = { ...details.requestHeaders };
-      if (!headers.Referer || headers.Referer.startsWith('http://127.0.0.1')) {
-        headers.Referer = 'https://www.youtube.com/';
+      const hasReferer = Object.keys(headers).some(k => k.toLowerCase() === 'referer' && headers[k]);
+      if (!hasReferer && localOrigin) {
+        headers.Referer = `${localOrigin}/`;
       }
       callback({ requestHeaders: headers });
     }

@@ -48,7 +48,8 @@ async function startTrailer() {
   const f = document.createElement('iframe');
   f.title = `Trailer ${item.title}`; f.tabIndex = -1; f.allow = 'autoplay; encrypted-media';
   f.referrerPolicy = 'strict-origin-when-cross-origin';
-  f.src = `https://www.youtube.com/embed/${encodeURIComponent(key)}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1`;
+  const originParam = /^https?:/.test(location.origin) ? `&origin=${encodeURIComponent(location.origin)}` : '';
+  f.src = `https://www.youtube.com/embed/${encodeURIComponent(key)}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1${originParam}`;
   f.onload = () => f.contentWindow.postMessage('{"event":"listening"}', 'https://www.youtube.com');
   box.querySelector('.hero-text').before(f);
 }

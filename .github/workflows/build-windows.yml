@@ -77,11 +77,11 @@ jobs:
 
             | File | Untuk PC | Keterangan |
             | --- | --- | --- |
-            | **`Reystream-Setup-1.0.1-x64.exe`** | Windows 10/11 64-bit *(Intel/AMD)* | **Direkomendasikan** — installer lengkap (tanpa wajib Admin) |
-            | **`Reystream-Portable-1.0.1-x64.exe`** | Windows 10/11 64-bit *(Intel/AMD)* | Langsung jalan tanpa install |
-            | **`Reystream-Setup-1.0.1-ia32.exe`** | Windows 10/11 32-bit *(PC lama)* | Installer 32-bit |
-            | **`Reystream-Portable-1.0.1-ia32.exe`** | Windows 10/11 32-bit *(PC lama)* | Portable 32-bit |
-            | **`Reystream-Setup-1.0.1-arm64.exe`** | Windows 11 ARM64 *(Snapdragon/Surface)* | Installer native ARM64 |
+            | **`Reystream-Setup-1.0.2-x64.exe`** | Windows 10/11 64-bit *(Intel/AMD)* | **Direkomendasikan** — installer lengkap (tanpa wajib Admin) |
+            | **`Reystream-Portable-1.0.2-x64.exe`** | Windows 10/11 64-bit *(Intel/AMD)* | Langsung jalan tanpa install |
+            | **`Reystream-Setup-1.0.2-ia32.exe`** | Windows 10/11 32-bit *(PC lama)* | Installer 32-bit |
+            | **`Reystream-Portable-1.0.2-ia32.exe`** | Windows 10/11 32-bit *(PC lama)* | Portable 32-bit |
+            | **`Reystream-Setup-1.0.2-arm64.exe`** | Windows 11 ARM64 *(Snapdragon/Surface)* | Installer native ARM64 |
 
             ### Pengguna Windows 7/8, Linux, atau macOS
             Akses langsung versi Web tanpa install:
