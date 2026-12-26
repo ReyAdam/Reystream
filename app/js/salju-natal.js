@@ -37,8 +37,6 @@
   let targets = [];
   const capMap = new WeakMap();
 
-  let lastScrollY = window.scrollY || 0;
-  let scrollShake = 0;
   let lastPointer = null;
   let scanTimer = 0;
 
@@ -221,6 +219,7 @@
           const removed = Math.min(cap.heights[i], cap.heights[i] * (0.45 + 0.5 * factor));
           cap.heights[i] = Math.max(0, cap.heights[i] - removed);
           disturbed += removed;
+          cap.dirty = true;
           if (removed > 1.2 && Math.random() < 0.7) {
             spawnBurst(sx, r.top - removed * 0.3, vx, vy, 1, false);
           }
@@ -292,84 +291,113 @@
     ctx.restore();
   }
 
-  function drawSnowCap(el, r, dt, time) {
-    // Skip elements occluded above header if they're scrolled beneath the top bar
-    const isHeaderEl = !!el.closest('header#top');
-    if (!isHeaderEl && r.top < 54) return;
-    if (r.top < 2 || r.top > vh + 8) return;
+  const CAP_H = 18;
 
-    const cap = getOrCreateCap(el, r.width);
+  function mountCap(el, cap, width) {
+    if (!cap.canvas) {
+      cap.canvas = document.createElement('canvas');
+      cap.canvas.className = 'snow-cap';
+      cap.canvas.setAttribute('aria-hidden', 'true');
+      cap.canvas.style.cssText = `position:absolute;left:0;top:0;width:100%;height:${CAP_H}px;pointer-events:none;z-index:1`;
+    }
+    if (cap.canvas.parentNode !== el) {
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      el.appendChild(cap.canvas);
+      cap.dirty = true;
+    }
+    const w = Math.round(width * dpr);
+    if (cap.canvas.width !== w) {
+      cap.canvas.width = w;
+      cap.canvas.height = Math.round(CAP_H * dpr);
+      cap.dirty = true;
+    }
+  }
+
+  function drawSnowCap(el, r, dt, time) {
+    // Ukuran layout (bukan rect) agar tidak terpengaruh animasi scale saat hover
+    const width = el.offsetWidth;
+    const cap = getOrCreateCap(el, width);
+    const old = el.querySelector(':scope > .snow-cap');
+    if (old && old !== cap.canvas) old.remove();
+    mountCap(el, cap, width);
     const { segs, heights, targetsH } = cap;
 
     // Gentle re-accumulation over time + decay wobble
+    if (cap.wobble > 0) cap.dirty = true;
     cap.wobble = Math.max(0, cap.wobble - dt * 2.4);
     const regrowRate = cap.isPoster ? 0.24 : 0.16;
     let hasSnow = false;
     for (let i = 0; i < segs; i++) {
       if (heights[i] < targetsH[i]) {
         heights[i] = Math.min(targetsH[i], heights[i] + regrowRate * dt);
+        cap.dirty = true;
       }
       if (heights[i] > 0.25) hasSnow = true;
     }
+    if (!cap.dirty) return;
+    cap.dirty = false;
+    const c = cap.canvas.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, width, CAP_H);
     if (!hasSnow) return;
 
     const inset = cap.isPoster ? 6 : Math.min(14, r.width * 0.14);
-    const startX = r.left + inset;
-    const span = Math.max(10, r.width - inset * 2);
-    const baseY = r.top + (cap.isPoster ? 1.5 : 1);
+    const startX = inset;
+    const span = Math.max(10, width - inset * 2);
+    const baseY = cap.maxH + 2;
     const shakeY = cap.wobble > 0.01 ? Math.sin(time * 42) * cap.wobble * 1.4 : 0;
 
     // Soft underside shadow for grounded 3D look
-    ctx.beginPath();
-    ctx.moveTo(startX, baseY + 1.5 + shakeY);
+    c.beginPath();
+    c.moveTo(startX, baseY + 1.5 + shakeY);
     for (let i = 0; i < segs; i++) {
       const px = startX + (segs === 1 ? span / 2 : (i / (segs - 1)) * span);
       const py = baseY + shakeY - heights[i];
       if (i === 0) {
-        ctx.lineTo(px, py);
+        c.lineTo(px, py);
       } else {
         const prevX = startX + ((i - 1) / (segs - 1)) * span;
         const prevY = baseY + shakeY - heights[i - 1];
         const mx = (prevX + px) * 0.5;
         const my = (prevY + py) * 0.5;
-        ctx.quadraticCurveTo(prevX, prevY, mx, my);
+        c.quadraticCurveTo(prevX, prevY, mx, my);
       }
     }
     const lastX = startX + span;
-    ctx.lineTo(lastX, baseY + 1.5 + shakeY);
+    c.lineTo(lastX, baseY + 1.5 + shakeY);
     // Smooth slightly drooping bottom lip
-    ctx.quadraticCurveTo(startX + span * 0.5, baseY + (cap.isPoster ? 3.8 : 2.8) + shakeY, startX, baseY + 1.5 + shakeY);
-    ctx.closePath();
+    c.quadraticCurveTo(startX + span * 0.5, baseY + (cap.isPoster ? 3.8 : 2.8) + shakeY, startX, baseY + 1.5 + shakeY);
+    c.closePath();
 
     // Vertical icy-white gradient
-    const g = ctx.createLinearGradient(0, baseY - cap.maxH, 0, baseY + 3.5);
+    const g = c.createLinearGradient(0, baseY - cap.maxH, 0, baseY + 3.5);
     g.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
     g.addColorStop(0.58, 'rgba(242, 248, 255, 0.94)');
     g.addColorStop(1, 'rgba(198, 220, 246, 0.85)');
 
-    ctx.save();
-    ctx.shadowColor = 'rgba(0, 12, 32, 0.34)';
-    ctx.shadowBlur = 4;
-    ctx.shadowOffsetY = 2;
-    ctx.fillStyle = g;
-    ctx.fill();
-    ctx.restore();
+    c.save();
+    c.shadowColor = 'rgba(0, 12, 32, 0.34)';
+    c.shadowBlur = 4;
+    c.shadowOffsetY = 2;
+    c.fillStyle = g;
+    c.fill();
+    c.restore();
 
     // Crisp bright top rim shimmer
-    ctx.beginPath();
+    c.beginPath();
     for (let i = 0; i < segs; i++) {
       const px = startX + (segs === 1 ? span / 2 : (i / (segs - 1)) * span);
       const py = baseY + shakeY - heights[i] + 0.5;
-      if (i === 0) ctx.moveTo(px, py);
+      if (i === 0) c.moveTo(px, py);
       else {
         const prevX = startX + ((i - 1) / (segs - 1)) * span;
         const prevY = baseY + shakeY - heights[i - 1] + 0.5;
-        ctx.quadraticCurveTo(prevX, prevY, (prevX + px) * 0.5, (prevY + py) * 0.5);
+        c.quadraticCurveTo(prevX, prevY, (prevX + px) * 0.5, (prevY + py) * 0.5);
       }
     }
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
+    c.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+    c.lineWidth = 1;
+    c.stroke();
   }
 
   function frame(now) {
@@ -386,23 +414,9 @@
 
     ctx.clearRect(0, 0, vw, vh);
 
-    // 1. Decay scroll shake impulse
-    if (scrollShake > 0.02) {
-      scrollShake *= Math.pow(0.08, dt);
-    } else {
-      scrollShake = 0;
-    }
-
-    // 2. Check target rects & draw snow caps sitting atop buttons & movie posters
-    // Skip caps when dropdown menu (notif/genre) is open so nothing floats awkwardly over UI menus
-    const menuOpen =
-      !document.getElementById('notifMenu')?.hidden ||
-      !document.getElementById('gPanel')?.hidden ||
-      !document.getElementById('userMenu')?.hidden ||
-      !!document.querySelector('dialog[open]');
-
+    // 2. Tumpukan salju di atas tombol & poster
     const activeRects = [];
-    if (!menuOpen && targets.length) {
+    if (targets.length) {
       for (let i = 0; i < targets.length; i++) {
         const el = targets[i];
         if (!el.isConnected) continue;
@@ -425,7 +439,7 @@
 
       // Let snowflakes gently land and accumulate on top of visible buttons/posters
       let landed = false;
-      if (!menuOpen && activeRects.length && Math.random() < 0.35) {
+      if (activeRects.length && Math.random() < 0.35) {
         for (let j = 0; j < activeRects.length; j++) {
           const { el, r } = activeRects[j];
           if (f.y >= r.top - 4 && f.y <= r.top + 3 && f.x >= r.left + 8 && f.x <= r.right - 8) {
@@ -435,6 +449,7 @@
               const idx = Math.min(cap.segs - 1, Math.floor(u * cap.segs));
               if (cap.heights[idx] < cap.maxH * 1.12) {
                 cap.heights[idx] = Math.min(cap.maxH * 1.12, cap.heights[idx] + f.r * 0.22);
+                cap.dirty = true;
               }
               landed = true;
               break;
@@ -503,6 +518,7 @@
     if (ctx) ctx.clearRect(0, 0, vw, vh);
     bursts = [];
     targets = [];
+    document.querySelectorAll('.snow-cap').forEach(n => n.remove());
   }
 
   function syncSeason() {
@@ -538,28 +554,8 @@
     disturbAt(e.clientX, r.top, rand(-90, 90), -60, 42);
   }, { passive: true });
 
-  // Scroll shake breaks & tumbles snow off buttons & posters
-  addEventListener('scroll', () => {
-    if (!running || isBlocked()) return;
-    const y = window.scrollY || 0;
-    const dy = Math.abs(y - lastScrollY);
-    lastScrollY = y;
-    if (dy > 14) {
-      const strength = clamp((dy - 14) / 70, 0.14, 0.95);
-      scrollShake = Math.max(scrollShake, strength);
-      shakeCaps(strength);
-    }
-    scheduleScan();
-  }, { passive: true });
-
-  // Also shake when horizontally scrolling movie carousel rows
-  document.addEventListener('scroll', e => {
-    if (!running || isBlocked()) return;
-    if (e.target?.classList?.contains('track')) {
-      shakeCaps(0.22);
-      scheduleScan();
-    }
-  }, true);
+  // Saat digulir cukup cari elemen baru; salju tidak dirontokkan agar tetap mulus
+  document.addEventListener('scroll', () => { if (running) scheduleScan(); }, { passive: true, capture: true });
 
   addEventListener('resize', () => {
     resize();
