@@ -53,6 +53,12 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository for release notes
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
       - name: Download all built .exe artifacts
         uses: actions/download-artifact@v4
         with:
@@ -61,12 +67,9 @@ jobs:
 
       - name: Generate SHA256SUMS.txt
         working-directory: release-files
-        run: sha256sum *.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
-
-      - name: Checkout repository for release notes
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+        run: |
+          ls -lh *.exe
+          sha256sum *.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
 
       - name: Prepare release body
         shell: bash
@@ -106,6 +109,12 @@ jobs:
           ### Verifikasi File
           Lihat \`SHA256SUMS.txt\` di bawah untuk memastikan file download utuh & asli.
           EOF
+
+      - name: Verify release files exist
+        shell: bash
+        run: |
+          test -s release-files/SHA256SUMS.txt
+          ls -lh release-files/
 
       - name: Create GitHub Release with all .exe files
         uses: softprops/action-gh-release@v2
