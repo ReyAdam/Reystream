@@ -298,13 +298,22 @@
       cap.canvas = document.createElement('canvas');
       cap.canvas.className = 'snow-cap';
       cap.canvas.setAttribute('aria-hidden', 'true');
-      cap.canvas.style.cssText = `position:absolute;left:0;top:0;width:100%;height:${CAP_H}px;pointer-events:none;z-index:1`;
+      cap.canvas.style.cssText = `position:absolute;height:${CAP_H}px;pointer-events:none;z-index:1`;
     }
-    if (cap.canvas.parentNode !== el) {
-      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
-      el.appendChild(cap.canvas);
+    // .art memotong isinya (overflow hidden), jadi salju poster dipasang di .card induknya
+    const host = cap.isPoster ? el.parentElement : el;
+    if (cap.canvas.parentNode !== host) {
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      host.querySelector(':scope > .snow-cap')?.remove();
+      host.appendChild(cap.canvas);
       cap.dirty = true;
     }
+    // Dasar salju menempel di garis atas elemen, gundukannya menyembul ke luar
+    const x = cap.isPoster ? el.offsetLeft : -el.clientLeft;
+    const y = (cap.isPoster ? el.offsetTop : -el.clientTop) - (cap.maxH + 1);
+    cap.canvas.style.left = `${x}px`;
+    cap.canvas.style.top = `${y}px`;
+    cap.canvas.style.width = `${width}px`;
     const w = Math.round(width * dpr);
     if (cap.canvas.width !== w) {
       cap.canvas.width = w;
@@ -317,8 +326,6 @@
     // Ukuran layout (bukan rect) agar tidak terpengaruh animasi scale saat hover
     const width = el.offsetWidth;
     const cap = getOrCreateCap(el, width);
-    const old = el.querySelector(':scope > .snow-cap');
-    if (old && old !== cap.canvas) old.remove();
     mountCap(el, cap, width);
     const { segs, heights, targetsH } = cap;
 
