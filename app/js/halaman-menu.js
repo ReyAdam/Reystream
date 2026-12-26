@@ -75,7 +75,8 @@ const PAGES = {
         + line('Bahasa subtitle', 'Berlaku di Vidfast, VidSrc, dan Aether kalau subtitlenya tersedia.', opts('sub', [['id', 'Indonesia'], ['en', 'English']], p.sub || 'id'))
         + line('Trailer otomatis', 'Putar trailer di banner Beranda.', flip('trailer', 'Trailer otomatis')))
       + group('shield', 'Data dan lanjutan',
-        line('Riwayat tontonan', `${state.history.length} judul tersimpan.`, `<button class="btn danger" data-clearhist${state.history.length ? '' : ' disabled'}>Hapus riwayat</button>`)
+        line('Notifikasi katalog', 'Info film, series, dan episode terbaru.', `<button class="switch" role="switch" aria-label="Notifikasi katalog" aria-checked="${typeof p.notificationsEnabled === 'boolean' ? p.notificationsEnabled : true}" data-set="notificationsEnabled" data-v="${(typeof p.notificationsEnabled === 'boolean' ? p.notificationsEnabled : true) ? 'false' : 'true'}"></button>`)
+        + line('Riwayat tontonan', `${state.history.length} judul tersimpan.`, `<button class="btn danger" data-clearhist${state.history.length ? '' : ' disabled'}>Hapus riwayat</button>`)
         + line('Riwayat pencarian', 'Hanya tersimpan di perangkat ini.', '<button class="btn" data-clearsearch>Hapus pencarian</button>')
         + line('Cadangan data', 'Watchlist, koleksi, dan riwayat dalam satu file JSON.', '<button class="btn" data-export>Unduh data</button>')
         + line('Token dan server', 'Token TMDB serta server buatan sendiri.', '<button class="btn" data-adv>Atur</button>')
@@ -118,9 +119,11 @@ document.addEventListener('click', e => {
   else if (d.basic) { saveProfile({ basic: d.basic, event: '' }); render(); }
   else if (d.event) { saveProfile({ event: d.event }); render(); }
   else if (d.set) {
-    const settings = { ...prefs(), [d.set]: d.set === 'size' ? Number(d.v) : d.v };
+    const val = d.set === 'size' ? Number(d.v) : d.set === 'notificationsEnabled' ? d.v === 'true' : d.v;
+    const settings = { ...prefs(), [d.set]: val };
     write('reystream_settings', JSON.stringify(settings));
     if (state.profile) saveProfile({ settings });
+    if (d.set === 'notificationsEnabled') window.reystreamNotif?.onToggleChanged?.(val);
     applyPrefs(); render();
     $('view').querySelector(`[role=switch][data-set="${d.set}"], [data-set="${d.set}"][data-v="${d.v}"]`)?.focus({ preventScroll: true });
   }

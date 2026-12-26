@@ -195,7 +195,7 @@ html.themed :is(.panel .who, .panel .sec, .panel .menu-list, .panel .hero-num, .
   box-shadow: var(--shine)
 }
 
-html.themed :is(#top nav, #top .search, #top .genre .btn, #top #userMenu, #top #gPanel, #mission, #toast, .winbar) {
+html.themed :is(#top nav, #top .search, #top .genre .btn, #top #notifBtn, #top #notifMenu, #top #userMenu, #top #gPanel, #mission, #toast, .winbar) {
   background: var(--solid);
   border-color: var(--line);
   border-radius: var(--rad)
@@ -206,7 +206,7 @@ html.themed :is(dialog#info, dialog#player, dialog#settings, dialog#share, dialo
   border-color: var(--line)
 }
 
-html.themed :is(.btn, #top .genre .btn, #top nav button, #pill, .panel .opts, .panel .opts>*, .panel input, .panel textarea, #gFind, .gtabs, .gtabs::before, .gtabs button, #userMenu button) {
+html.themed :is(.btn, #top .genre .btn, #top nav button, #pill, .panel .opts, .panel .opts>*, .panel input, .panel textarea, #gFind, .gtabs, .gtabs::before, .gtabs button, #userMenu button, #notifMenu .nitem) {
   border-radius: var(--rad-s)
 }
 

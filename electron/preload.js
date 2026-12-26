@@ -22,4 +22,11 @@ contextBridge.exposeInMainWorld('reystreamDesktop', {
     ipcRenderer.on('update:progress', listener);
     return () => ipcRenderer.removeListener('update:progress', listener);
   },
+  showNotification: payload => ipcRenderer.invoke('notif:show', payload),
+  onNotificationClick: cb => {
+    if (typeof cb !== 'function') return () => { };
+    const listener = (_event, data) => cb(data);
+    ipcRenderer.on('notif:clicked', listener);
+    return () => ipcRenderer.removeListener('notif:clicked', listener);
+  },
 });

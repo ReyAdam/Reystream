@@ -19,7 +19,7 @@ $('userMenu').addEventListener('click', e => { if (e.target.closest('button')) u
   });
   box.addEventListener('focusout', e => {
     if (box.contains(e.relatedTarget) || !small()) return;
-    requestAnimationFrame(() => document.querySelectorAll('header#top .brand, .searchwrap, .genre, #userBtn').forEach(el =>
+    requestAnimationFrame(() => document.querySelectorAll('header#top .brand, .searchwrap, .genre, .notifwrap, #userBtn').forEach(el =>
       el.animate([{ opacity: 0, scale: .92 }, { opacity: 1, scale: 1 }], { duration: 300, easing: ease })));
   });
 }

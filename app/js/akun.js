@@ -88,7 +88,7 @@ $('authSwitch').onclick = () => authMode(!signup);
 $('logout').onclick = async () => { await saving; await db.auth.signOut({ scope: 'local' }); };
 
 const menu = open => { $('srvMenu').hidden = !open; $('srvBtn').setAttribute('aria-expanded', open); };
-const userMenu = open => { $('userMenu').hidden = !open; $('userBtn').setAttribute('aria-expanded', open); };
+const userMenu = open => { $('userMenu').hidden = !open; $('userBtn').setAttribute('aria-expanded', open); if (open) window.reystreamNotif?.close?.(); };
 // tombol layar penuh milik server: Android ikut diputar mendatar
 for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(type, () => {
   if (document.fullscreenElement || document.webkitFullscreenElement) screen.orientation?.lock?.('landscape').catch(() => { });

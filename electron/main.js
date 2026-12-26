@@ -1,4 +1,4 @@
-const { app, BrowserWindow, shell, session, ipcMain, Menu, dialog, screen } = require('electron');
+const { app, BrowserWindow, shell, session, ipcMain, Menu, dialog, screen, Notification } = require('electron');
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -49,6 +49,7 @@ let staticServer = null;
 let localOrigin = '';
 let gpuCrashCount = 0;
 let updateCheckedOnStartup = false;
+const activeNotifications = new Set();
 
 const updater = createUpdater({
   app,
@@ -456,6 +457,43 @@ ipcMain.handle('update:check', () => updater.checkForUpdates({ silent: false }))
 ipcMain.handle('update:download-install', () => updater.downloadAndInstallUpdate());
 ipcMain.handle('update:cancel', () => updater.cancelDownload());
 ipcMain.handle('update:open-release', (_event, url) => updater.openReleasePage(url));
+
+ipcMain.handle('notif:show', (_event, payload) => {
+  try {
+    if (!Notification || !Notification.isSupported()) {
+      return { ok: false, reason: 'unsupported' };
+    }
+    const title = String(payload?.title || 'Reystream').slice(0, 120);
+    const body = String(payload?.body || '').slice(0, 280);
+    const tag = String(payload?.tag || '').slice(0, 120);
+    const rawRoute = String(payload?.route || '#home').trim();
+    const route = rawRoute.startsWith('#') ? rawRoute.slice(0, 160) : '#home';
+
+    const notif = new Notification({
+      title,
+      body,
+      icon: fs.existsSync(ICON_PATH) ? ICON_PATH : undefined,
+      silent: false,
+    });
+    activeNotifications.add(notif);
+    const cleanup = () => activeNotifications.delete(notif);
+    notif.on('close', cleanup);
+    notif.on('failed', cleanup);
+    notif.on('click', () => {
+      cleanup();
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        if (mainWindow.isMinimized()) mainWindow.restore();
+        if (!mainWindow.isVisible()) mainWindow.show();
+        mainWindow.focus();
+        mainWindow.webContents.send('notif:clicked', { route, tag });
+      }
+    });
+    notif.show();
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, reason: err?.message || 'error' };
+  }
+});
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {

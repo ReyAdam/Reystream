@@ -117,6 +117,9 @@
     <symbol id="i-info" viewBox="0 0 24 24">
       <path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.500v.01" />
     </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
+    </symbol>
   </svg>
 
   <header id="top">
@@ -149,6 +152,13 @@
             autocomplete="off"></label>
         <button type="button" id="qCancel">Batal</button>
         <div id="histMenu" class="menu" hidden></div>
+      </div>
+      <div class="menuwrap notifwrap">
+        <button id="notifBtn" class="icon glass" type="button" aria-expanded="false" aria-controls="notifMenu"
+          aria-label="Notifikasi"><svg aria-hidden="true">
+            <use href="#i-bell" />
+          </svg><span id="notifBadge" hidden></span></button>
+        <div id="notifMenu" class="menu" role="region" aria-label="Daftar notifikasi" hidden></div>
       </div>
       <div class="menuwrap">
         <button id="userBtn" class="icon" aria-expanded="false" aria-controls="userMenu"
@@ -248,6 +258,7 @@
   <script src="js/fitur-khas.js"></script>
   <script src="js/progres-tonton.js"></script>
   <script src="js/update.js"></script>
+  <script src="js/notifikasi.js"></script>
 </body>
 
 </html>
