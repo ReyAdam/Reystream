@@ -76,6 +76,7 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           VER="${TAG#v}"
+          git fetch --force origin "refs/tags/${TAG}:refs/tags/${TAG}" >/dev/null 2>&1 || true
           NOTES="$(git tag -l --format='%(contents)' "$TAG" | sed '/^[[:space:]]*$/d' || true)"
           if [ -z "$NOTES" ]; then
             NOTES="- Perbaikan stabilitas, keamanan, dan peningkatan performa aplikasi."
